@@ -1,799 +1,1380 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{##}
+{#<head>#}
+{#    <meta charset="utf-8">#}
+{#    {% block title %}#}
+{##}
+{#    <title>Doctor Panel</title>#}
+{#    {% endblock %}#}
+{#    <meta content="width=device-width, initial-scale=1.0" name="viewport">#}
+{#    <meta content="Free HTML Templates" name="keywords">#}
+{#    <meta content="Free HTML Templates" name="description">#}
+{##}
+{#    <!-- Favicon -->#}
+{#    <link href="/static/Doctor/img/favicon.ico" rel="icon">#}
+{##}
+{#    <!-- Google Web Fonts -->#}
+{#    <link rel="preconnect" href="https://fonts.gstatic.com">#}
+{#    <link#}
+{#        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;700&display=swap"#}
+{#        rel="stylesheet">#}
+{##}
+{#    <!-- Icon Font Stylesheet -->#}
+{#    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">#}
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">#}
+{##}
+{#    <!-- Libraries Stylesheet -->#}
+{#    <link href="/static/Doctor/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">#}
+{#    <link href="/static/Doctor/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />#}
+{##}
+{#    <!-- Customized Bootstrap Stylesheet -->#}
+{#    <link href="/static/Doctor/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#    <!-- Template Stylesheet -->#}
+{#    <link href="/static/Doctor/css/style.css" rel="stylesheet">#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>#}
+{##}
+{#<div class="toast-container position-fixed top-0 end-0 p-3">#}
+{#    {% for i in messages %}#}
+{#    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="2000">#}
+{#        <div class="toast-header">#}
+{#            <strong class="me-auto">Notification</strong>#}
+{#            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>#}
+{#        </div>#}
+{#        <div class="toast-body">#}
+{#            {{ i }}#}
+{#        </div>#}
+{#    </div>#}
+{#    {% endfor %}#}
+{#</div>#}
+{##}
+{#<script>#}
+{#    // Initialize all toasts#}
+{#    document.addEventListener('DOMContentLoaded', function() {#}
+{#        var toastElements = document.querySelectorAll('.toast');#}
+{#        toastElements.forEach(function(toastEl) {#}
+{#            var toast = new bootstrap.Toast(toastEl);#}
+{#            toast.show();#}
+{#        });#}
+{#    });#}
+{#</script>#}
+{#    <!-- Topbar Start -->#}
+{#    <div class="container-fluid py-2 border-bottom d-none d-lg-block">#}
+{#        <div class="container">#}
+{#            <div class="row">#}
+{#                <div class="col-md-6 text-center text-lg-start mb-2 mb-lg-0">#}
+{#                    <div class="d-inline-flex align-items-center">#}
+{#                        <a class="text-decoration-none text-body pe-3" href="#!"><i#}
+{#                                class="bi bi-telephone me-2"></i>+91#}
+{#                            9496453280</a>#}
+{#                        <span class="text-body">|</span>#}
+{#                        <a class="text-decoration-none text-body px-3" href="#!"><i#}
+{#                                class="bi bi-envelope me-2"></i>forensicsurgen@gmail.com</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-md-6 text-center text-lg-end">#}
+{#                    <div class="d-inline-flex align-items-center">#}
+{#                        <a class="text-body px-2" href="#!">#}
+{#                            <i class="fab fa-facebook-f"></i>#}
+{#                        </a>#}
+{#                        <a class="text-body px-2" href="#!">#}
+{#                            <i class="fab fa-twitter"></i>#}
+{#                        </a>#}
+{#                        <a class="text-body px-2" href="#!">#}
+{#                            <i class="fab fa-linkedin-in"></i>#}
+{#                        </a>#}
+{#                        <a class="text-body px-2" href="#!">#}
+{#                            <i class="fab fa-instagram"></i>#}
+{#                        </a>#}
+{#                        <a class="text-body ps-2" href="#!">#}
+{#                            <i class="fab fa-youtube"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Topbar End -->#}
+{##}
+{##}
+{#    <!-- Navbar Start -->#}
+{#    <div class="container-fluid sticky-top bg-white shadow-sm">#}
+{#    <div class="container">#}
+{#        <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0">#}
+{#            <a href="/myapp/Doctor_home" class="navbar-brand">#}
+{#                <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-clinic-medical me-2"></i>Doctor Panel</h1>#}
+{#            </a>#}
+{#            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">#}
+{#                <span class="navbar-toggler-icon"></span>#}
+{#            </button>#}
+{#            <div class="collapse navbar-collapse" id="navbarCollapse">#}
+{#                <div class="navbar-nav ms-auto py-0 align-items-center">#}
+{#                    <a href="/myapp/Doctor_home" class="nav-item nav-link active">Home</a>#}
+{#                    <a href="/myapp/Allocated_report/#c" class="nav-item nav-link">View Report</a>#}
+{#                    <a href="/myapp/Verify_report/#c" class="nav-item nav-link">Verify report</a>#}
+{#                    <div class="nav-item dropdown">#}
+{#                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>#}
+{#                        <div class="dropdown-menu m-0">#}
+{#                            <a href="blog.html" class="dropdown-item">Blog Grid</a>#}
+{#                            <a href="detail.html" class="dropdown-item">Blog Detail</a>#}
+{#                            <a href="team.html" class="dropdown-item">The Team</a>#}
+{#                            <a href="testimonial.html" class="dropdown-item">Testimonial</a>#}
+{#                            <a href="appointment.html" class="dropdown-item">Appointment</a>#}
+{#                            <a href="search.html" class="dropdown-item">Search</a>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <a href="contact.html" class="nav-item nav-link">Contact</a>#}
+{##}
+{#                    <!-- Customized Logout Button Container -->#}
+{#                    <div class="nav-item ms-lg-3 mt-2 mt-lg-0">#}
+{#                            <a href="/myapp/index/" class="btn btn-gradient-danger d-flex align-items-center px-4 py-2 rounded-pill shadow-sm">#}
+{#                                <i class="fa fa-sign-out-alt me-2"></i>#}
+{#                                Sign Out#}
+{#                            </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </nav>#}
+{#    </div>#}
+{#</div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Navbar End -->#}
+{##}
+{#{% block hero %}#}
+{##}
+{#    <!-- Hero Start -->#}
+{#    <div class="container-fluid bg-primary py-5 mb-5 hero-header">#}
+{#        <div class="container py-5">#}
+{#            <div class="row justify-content-start">#}
+{#                <div class="col-lg-8 text-center text-lg-start">#}
+{#                    <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5"#}
+{#                        style="border-color: rgba(256, 256, 256, .3) !important;">Welcome To Doctor panel</h5>#}
+{#                    <h1 class="display-1 text-white mb-md-4">Evidence Speaks Volume!</h1>#}
+{#                    <div class="pt-2">#}
+{#                        <a href="#!" class="btn btn-light rounded-pill py-md-3 px-md-5 mx-2">Find Doctor</a>#}
+{#                        <a href="#!" class="btn btn-outline-light rounded-pill py-md-3 px-md-5 mx-2">Appointment</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#{% endblock %}#}
+{#    <!-- Hero End -->#}
+{#{% block body %}#}
+{##}
+{##}
+{##}
+{#    <!-- About Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="row gx-5">#}
+{#                <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;">#}
+{#                    <div class="position-relative h-100">#}
+{#                        <img class="position-absolute w-100 h-100 rounded" src="/static/Doctor/img/about.jpg"#}
+{#                            style="object-fit: cover;">#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-7">#}
+{#                    <div class="mb-4">#}
+{#                        <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">About Us</h5>#}
+{#                        <h1 class="display-4">Excellence in Forensic Medicine for Justice and Truth</h1>#}
+{#                    </div>#}
+{#                    <p>Forensic doctors play a vital role in the justice system by applying medical science to legal investigations.#}
+{#They conduct detailed examinations, analyze injuries, determine causes of death, and document medical evidence#}
+{#with precision and integrity. Through unbiased assessment and scientific expertise, forensic doctors support#}
+{#law enforcement and judicial authorities in uncovering facts, ensuring accountability, and upholding the truth.#}
+{#Their work bridges medicine and law, contributing to fair investigations and the protection of human rights.</p>#}
+{#                    <div class="row g-3 pt-3">#}
+{#                        <div class="col-sm-3 col-6">#}
+{#                            <div class="bg-light text-center rounded-circle py-4">#}
+{#                                <i class="fa fa-3x fa-user-md text-primary mb-3"></i>#}
+{#                                <h6 class="mb-0">Qualified<small class="d-block text-primary">Doctors</small></h6>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-sm-3 col-6">#}
+{#                            <div class="bg-light text-center rounded-circle py-4">#}
+{#                                <i class="fa fa-3x fa-procedures text-primary mb-3"></i>#}
+{#                                <h6 class="mb-0">Emergency<small class="d-block text-primary">Services</small></h6>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-sm-3 col-6">#}
+{#                            <div class="bg-light text-center rounded-circle py-4">#}
+{#                                <i class="fa fa-3x fa-microscope text-primary mb-3"></i>#}
+{#                                <h6 class="mb-0">Accurate<small class="d-block text-primary">Testing</small></h6>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-sm-3 col-6">#}
+{#                            <div class="bg-light text-center rounded-circle py-4">#}
+{#                                <i class="fa fa-3x fa-ambulance text-primary mb-3"></i>#}
+{#                                <h6 class="mb-0">Free<small class="d-block text-primary">Ambulance</small></h6>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- About End -->#}
+{##}
+{##}
+{#    <!-- Services Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Services</h5>#}
+{#                <h1 class="display-4">Excellent Medical Services</h1>#}
+{#            </div>#}
+{#            <div class="row g-5">#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-user-md text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Emergency Care</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-procedures text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Operation & Surgery</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-stethoscope text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Outdoor Checkup</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-ambulance text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Ambulance Service</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-pills text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Medicine & Pharmacy</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-4 col-md-6">#}
+{#                    <div#}
+{#                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">#}
+{#                        <div class="service-icon mb-4">#}
+{#                            <i class="fa fa-2x fa-microscope text-white"></i>#}
+{#                        </div>#}
+{#                        <h4 class="mb-3">Blood Testing</h4>#}
+{#                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo#}
+{#                            elitr dolor amet sit</p>#}
+{#                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">#}
+{#                            <i class="bi bi-arrow-right"></i>#}
+{#                        </a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Services End -->#}
+{##}
+{##}
+{#    <!-- Appointment Start -->#}
+{#    <div class="container-fluid bg-primary my-5 py-5">#}
+{#        <div class="container py-5">#}
+{#            <div class="row gx-5">#}
+{#                <div class="col-lg-6 mb-5 mb-lg-0">#}
+{#                    <div class="mb-4">#}
+{#                        <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Appointment</h5>#}
+{#                        <h1 class="display-4">Make An Appointment For Your Family</h1>#}
+{#                    </div>#}
+{#                    <p class="text-white mb-5">Eirmod sed tempor lorem ut dolores. Aliquyam sit sadipscing kasd ipsum.#}
+{#                        Dolor ea et dolore et at sea ea at dolor, justo ipsum duo rebum sea invidunt voluptua. Eos vero#}
+{#                        eos vero ea et dolore eirmod et. Dolores diam duo invidunt lorem. Elitr ut dolores magna sit.#}
+{#                        Sea dolore sanctus sed et. Takimata takimata sanctus sed.</p>#}
+{#                    <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="#!">Find Doctor</a>#}
+{#                    <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="#!">Read More</a>#}
+{#                </div>#}
+{#                <div class="col-lg-6">#}
+{#                    <div class="bg-white text-center rounded p-5">#}
+{#                        <h1 class="mb-4">Book An Appointment</h1>#}
+{#                        <form>#}
+{#                            <div class="row g-3">#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <select class="form-select bg-light border-0" style="height: 55px;">#}
+{#                                        <option selected>Choose Department</option>#}
+{#                                        <option value="1">Department 1</option>#}
+{#                                        <option value="2">Department 2</option>#}
+{#                                        <option value="3">Department 3</option>#}
+{#                                    </select>#}
+{#                                </div>#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <select class="form-select bg-light border-0" style="height: 55px;">#}
+{#                                        <option selected>Select Doctor</option>#}
+{#                                        <option value="1">Doctor 1</option>#}
+{#                                        <option value="2">Doctor 2</option>#}
+{#                                        <option value="3">Doctor 3</option>#}
+{#                                    </select>#}
+{#                                </div>#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <input type="text" class="form-control bg-light border-0" placeholder="Your Name"#}
+{#                                        style="height: 55px;">#}
+{#                                </div>#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <input type="email" class="form-control bg-light border-0" placeholder="Your Email"#}
+{#                                        style="height: 55px;">#}
+{#                                </div>#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <div class="date" id="date" data-target-input="nearest">#}
+{#                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"#}
+{#                                            placeholder="Date" data-target="#date" data-toggle="datetimepicker"#}
+{#                                            style="height: 55px;">#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                                <div class="col-12 col-sm-6">#}
+{#                                    <div class="time" id="time" data-target-input="nearest">#}
+{#                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"#}
+{#                                            placeholder="Time" data-target="#time" data-toggle="datetimepicker"#}
+{#                                            style="height: 55px;">#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                                <div class="col-12">#}
+{#                                    <button class="btn btn-primary w-100 py-3" type="submit">Make An#}
+{#                                        Appointment</button>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </form>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Appointment End -->#}
+{##}
+{##}
+{#    <!-- Pricing Plan Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Medical Packages</h5>#}
+{#                <h1 class="display-4">Awesome Medical Programs</h1>#}
+{#            </div>#}
+{#            <div class="owl-carousel price-carousel position-relative" style="padding: 0 45px 45px 45px;">#}
+{#                <div class="bg-light rounded text-center">#}
+{#                    <div class="position-relative">#}
+{#                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-1.jpg" alt="">#}
+{#                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"#}
+{#                            style="background: rgba(29, 42, 77, .8);">#}
+{#                            <h3 class="text-white">Pregnancy Care</h3>#}
+{#                            <h1 class="display-4 text-white mb-0">#}
+{#                                <small class="align-top fw-normal"#}
+{#                                    style="font-size: 22px; line-height: 45px;">$</small>49<small#}
+{#                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/#}
+{#                                    Year</small>#}
+{#                            </h1>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <div class="text-center py-5">#}
+{#                        <p>Emergency Medical Treatment</p>#}
+{#                        <p>Highly Experienced Doctors</p>#}
+{#                        <p>Highest Success Rate</p>#}
+{#                        <p>Telephone Service</p>#}
+{#                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="bg-light rounded text-center">#}
+{#                    <div class="position-relative">#}
+{#                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-2.jpg" alt="">#}
+{#                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"#}
+{#                            style="background: rgba(29, 42, 77, .8);">#}
+{#                            <h3 class="text-white">Health Checkup</h3>#}
+{#                            <h1 class="display-4 text-white mb-0">#}
+{#                                <small class="align-top fw-normal"#}
+{#                                    style="font-size: 22px; line-height: 45px;">$</small>99<small#}
+{#                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/#}
+{#                                    Year</small>#}
+{#                            </h1>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <div class="text-center py-5">#}
+{#                        <p>Emergency Medical Treatment</p>#}
+{#                        <p>Highly Experienced Doctors</p>#}
+{#                        <p>Highest Success Rate</p>#}
+{#                        <p>Telephone Service</p>#}
+{#                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="bg-light rounded text-center">#}
+{#                    <div class="position-relative">#}
+{#                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-3.jpg" alt="">#}
+{#                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"#}
+{#                            style="background: rgba(29, 42, 77, .8);">#}
+{#                            <h3 class="text-white">Dental Care</h3>#}
+{#                            <h1 class="display-4 text-white mb-0">#}
+{#                                <small class="align-top fw-normal"#}
+{#                                    style="font-size: 22px; line-height: 45px;">$</small>149<small#}
+{#                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/#}
+{#                                    Year</small>#}
+{#                            </h1>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <div class="text-center py-5">#}
+{#                        <p>Emergency Medical Treatment</p>#}
+{#                        <p>Highly Experienced Doctors</p>#}
+{#                        <p>Highest Success Rate</p>#}
+{#                        <p>Telephone Service</p>#}
+{#                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="bg-light rounded text-center">#}
+{#                    <div class="position-relative">#}
+{#                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-4.jpg" alt="">#}
+{#                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"#}
+{#                            style="background: rgba(29, 42, 77, .8);">#}
+{#                            <h3 class="text-white">Operation & Surgery</h3>#}
+{#                            <h1 class="display-4 text-white mb-0">#}
+{#                                <small class="align-top fw-normal"#}
+{#                                    style="font-size: 22px; line-height: 45px;">$</small>199<small#}
+{#                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/#}
+{#                                    Year</small>#}
+{#                            </h1>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <div class="text-center py-5">#}
+{#                        <p>Emergency Medical Treatment</p>#}
+{#                        <p>Highly Experienced Doctors</p>#}
+{#                        <p>Highest Success Rate</p>#}
+{#                        <p>Telephone Service</p>#}
+{#                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Pricing Plan End -->#}
+{##}
+{##}
+{#    <!-- Team Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Our Doctors</h5>#}
+{#                <h1 class="display-4">Qualified Healthcare Professionals</h1>#}
+{#            </div>#}
+{#            <div class="owl-carousel team-carousel position-relative">#}
+{#                <div class="team-item">#}
+{#                    <div class="row g-0 bg-light rounded overflow-hidden">#}
+{#                        <div class="col-12 col-sm-5 h-100">#}
+{#                            <img class="img-fluid h-100" src="/static/Doctor/img/team-1.jpg" style="object-fit: cover;">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">#}
+{#                            <div class="mt-auto p-4">#}
+{#                                <h3>Doctor Name</h3>#}
+{#                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>#}
+{#                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum#}
+{#                                    dolor</p>#}
+{#                            </div>#}
+{#                            <div class="d-flex mt-auto border-top p-4">#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-twitter"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-facebook-f"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i#}
+{#                                        class="fab fa-linkedin-in"></i></a>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="team-item">#}
+{#                    <div class="row g-0 bg-light rounded overflow-hidden">#}
+{#                        <div class="col-12 col-sm-5 h-100">#}
+{#                            <img class="img-fluid h-100" src="/static/Doctor/img/team-2.jpg" style="object-fit: cover;">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">#}
+{#                            <div class="mt-auto p-4">#}
+{#                                <h3>Doctor Name</h3>#}
+{#                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>#}
+{#                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum#}
+{#                                    dolor</p>#}
+{#                            </div>#}
+{#                            <div class="d-flex mt-auto border-top p-4">#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-twitter"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-facebook-f"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i#}
+{#                                        class="fab fa-linkedin-in"></i></a>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="team-item">#}
+{#                    <div class="row g-0 bg-light rounded overflow-hidden">#}
+{#                        <div class="col-12 col-sm-5 h-100">#}
+{#                            <img class="img-fluid h-100" src="/static/Doctor/img/team-3.jpg" style="object-fit: cover;">#}
+{#                        </div>#}
+{#                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">#}
+{#                            <div class="mt-auto p-4">#}
+{#                                <h3>Doctor Name</h3>#}
+{#                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>#}
+{#                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum#}
+{#                                    dolor</p>#}
+{#                            </div>#}
+{#                            <div class="d-flex mt-auto border-top p-4">#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-twitter"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i#}
+{#                                        class="fab fa-facebook-f"></i></a>#}
+{#                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i#}
+{#                                        class="fab fa-linkedin-in"></i></a>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Team End -->#}
+{##}
+{##}
+{#    <!-- Search Start -->#}
+{#    <div class="container-fluid bg-primary my-5 py-5">#}
+{#        <div class="container py-5">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Find A Doctor</h5>#}
+{#                <h1 class="display-4 mb-4">Find A Healthcare Professionals</h1>#}
+{#                <h5 class="text-white fw-normal">Duo ipsum erat stet dolor sea ut nonumy tempor. Tempor duo lorem eos#}
+{#                    sit sed ipsum takimata ipsum sit est. Ipsum ea voluptua ipsum sit justo</h5>#}
+{#            </div>#}
+{#            <div class="mx-auto" style="width: 100%; max-width: 600px;">#}
+{#                <div class="input-group">#}
+{#                    <select class="form-select border-primary w-25" style="height: 60px;">#}
+{#                        <option selected>Department</option>#}
+{#                        <option value="1">Department 1</option>#}
+{#                        <option value="2">Department 2</option>#}
+{#                        <option value="3">Department 3</option>#}
+{#                    </select>#}
+{#                    <input type="text" class="form-control border-primary w-50" placeholder="Keyword">#}
+{#                    <button class="btn btn-dark border-0 w-25">Search</button>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Search End -->#}
+{##}
+{##}
+{#    <!-- Testimonial Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Testimonial</h5>#}
+{#                <h1 class="display-4">Patients Say About Our Services</h1>#}
+{#            </div>#}
+{#            <div class="row justify-content-center">#}
+{#                <div class="col-lg-8">#}
+{#                    <div class="owl-carousel testimonial-carousel">#}
+{#                        <div class="testimonial-item text-center">#}
+{#                            <div class="position-relative mb-5">#}
+{#                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-1.jpg" alt="">#}
+{#                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"#}
+{#                                    style="width: 60px; height: 60px;">#}
+{#                                    <i class="fa fa-quote-left fa-2x text-primary"></i>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore#}
+{#                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor#}
+{#                                erat. Erat dolor rebum sit ipsum.</p>#}
+{#                            <hr class="w-25 mx-auto">#}
+{#                            <h3>Patient Name</h3>#}
+{#                            <h6 class="fw-normal text-primary mb-3">Profession</h6>#}
+{#                        </div>#}
+{#                        <div class="testimonial-item text-center">#}
+{#                            <div class="position-relative mb-5">#}
+{#                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-2.jpg" alt="">#}
+{#                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"#}
+{#                                    style="width: 60px; height: 60px;">#}
+{#                                    <i class="fa fa-quote-left fa-2x text-primary"></i>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore#}
+{#                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor#}
+{#                                erat. Erat dolor rebum sit ipsum.</p>#}
+{#                            <hr class="w-25 mx-auto">#}
+{#                            <h3>Patient Name</h3>#}
+{#                            <h6 class="fw-normal text-primary mb-3">Profession</h6>#}
+{#                        </div>#}
+{#                        <div class="testimonial-item text-center">#}
+{#                            <div class="position-relative mb-5">#}
+{#                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-3.jpg" alt="">#}
+{#                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"#}
+{#                                    style="width: 60px; height: 60px;">#}
+{#                                    <i class="fa fa-quote-left fa-2x text-primary"></i>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore#}
+{#                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor#}
+{#                                erat. Erat dolor rebum sit ipsum.</p>#}
+{#                            <hr class="w-25 mx-auto">#}
+{#                            <h3>Patient Name</h3>#}
+{#                            <h6 class="fw-normal text-primary mb-3">Profession</h6>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Testimonial End -->#}
+{##}
+{##}
+{#    <!-- Blog Start -->#}
+{#    <div class="container-fluid py-5">#}
+{#        <div class="container">#}
+{#            <div class="text-center mx-auto mb-5" style="max-width: 500px;">#}
+{#                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Blog Post</h5>#}
+{#                <h1 class="display-4">Our Latest Medical Blog Posts</h1>#}
+{#            </div>#}
+{#            <div class="row g-5">#}
+{#                <div class="col-xl-4 col-lg-6">#}
+{#                    <div class="bg-light rounded overflow-hidden">#}
+{#                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-1.jpg" alt="">#}
+{#                        <div class="p-4">#}
+{#                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>#}
+{#                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna#}
+{#                                rebum clita rebum dolor stet amet justo</p>#}
+{#                        </div>#}
+{#                        <div class="d-flex justify-content-between border-top p-4">#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">#}
+{#                                <small>John Doe</small>#}
+{#                            </div>#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>#}
+{#                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-xl-4 col-lg-6">#}
+{#                    <div class="bg-light rounded overflow-hidden">#}
+{#                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-2.jpg" alt="">#}
+{#                        <div class="p-4">#}
+{#                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>#}
+{#                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna#}
+{#                                rebum clita rebum dolor stet amet justo</p>#}
+{#                        </div>#}
+{#                        <div class="d-flex justify-content-between border-top p-4">#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">#}
+{#                                <small>John Doe</small>#}
+{#                            </div>#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>#}
+{#                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-xl-4 col-lg-6">#}
+{#                    <div class="bg-light rounded overflow-hidden">#}
+{#                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-3.jpg" alt="">#}
+{#                        <div class="p-4">#}
+{#                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>#}
+{#                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna#}
+{#                                rebum clita rebum dolor stet amet justo</p>#}
+{#                        </div>#}
+{#                        <div class="d-flex justify-content-between border-top p-4">#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">#}
+{#                                <small>John Doe</small>#}
+{#                            </div>#}
+{#                            <div class="d-flex align-items-center">#}
+{#                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>#}
+{#                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Blog End -->#}
+{#        {% endblock %}#}
+{##}
+{##}
+{#    <!-- Footer Start -->#}
+{#    <div class="container-fluid bg-dark text-light mt-5 py-5">#}
+{#        <div class="container py-5">#}
+{#            <div class="row g-5">#}
+{#                <div class="col-lg-3 col-md-6">#}
+{#                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">#}
+{#                        Get In Touch</h4>#}
+{#                    <p class="mb-4">No dolore ipsum accusam no lorem. Invidunt sed clita kasd clita et et dolor sed#}
+{#                        dolor</p>#}
+{#                    <p class="mb-2"><i class="fa fa-map-marker-alt text-primary me-3"></i>123 Street, New York, USA</p>#}
+{#                    <p class="mb-2"><i class="fa fa-envelope text-primary me-3"></i>info@example.com</p>#}
+{#                    <p class="mb-0"><i class="fa fa-phone-alt text-primary me-3"></i>+012 345 67890</p>#}
+{#                </div>#}
+{#                <div class="col-lg-3 col-md-6">#}
+{#                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">#}
+{#                        Quick Links</h4>#}
+{#                    <div class="d-flex flex-column justify-content-start">#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Home</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>About Us</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Our Services</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Meet The Team</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Latest Blog</a>#}
+{#                        <a class="text-light" href="#!"><i class="fa fa-angle-right me-2"></i>Contact Us</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-3 col-md-6">#}
+{#                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">#}
+{#                        Popular Links</h4>#}
+{#                    <div class="d-flex flex-column justify-content-start">#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Home</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>About Us</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Our Services</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Meet The Team</a>#}
+{#                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Latest Blog</a>#}
+{#                        <a class="text-light" href="#!"><i class="fa fa-angle-right me-2"></i>Contact Us</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#                <div class="col-lg-3 col-md-6">#}
+{#                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">#}
+{#                        Newsletter</h4>#}
+{#                    <form action="">#}
+{#                        <div class="input-group">#}
+{#                            <input type="text" class="form-control p-3 border-0" placeholder="Your Email Address">#}
+{#                            <button class="btn btn-primary">Sign Up</button>#}
+{#                        </div>#}
+{#                    </form>#}
+{#                    <h6 class="text-primary text-uppercase mt-4 mb-3">Follow Us</h6>#}
+{#                    <div class="d-flex">#}
+{#                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i#}
+{#                                class="fab fa-twitter"></i></a>#}
+{#                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i#}
+{#                                class="fab fa-facebook-f"></i></a>#}
+{#                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i#}
+{#                                class="fab fa-linkedin-in"></i></a>#}
+{#                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i#}
+{#                                class="fab fa-instagram"></i></a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <div class="container-fluid bg-dark text-light border-top border-secondary py-4">#}
+{#        <div class="container">#}
+{#            <div class="row g-5">#}
+{#                <div class="col-md-6 text-center text-md-start">#}
+{#                    <p class="mb-md-0">&copy; <a class="text-primary" href="#!">Your Site Name</a>. All Rights Reserved.#}
+{#                    </p>#}
+{#                </div>#}
+{#                <div class="col-md-6 text-center text-md-end">#}
+{#                    <p class="mb-0">Designed by <a class="text-primary" href="https://htmlcodex.com"#}
+{#                            target="_blank">HTML Codex</a>. Distributed by <a href="https://themewagon.com"#}
+{#                            target="_blank">ThemeWagon</a>.</p>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <!-- Footer End -->#}
+{##}
+{##}
+{#    <!-- Back to Top -->#}
+{#    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>#}
+{##}
+{##}
+{#    <!-- JavaScript Libraries -->#}
+{#    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/easing/easing.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/waypoints/waypoints.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/owlcarousel/owl.carousel.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/tempusdominus/js/moment.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/tempusdominus/js/moment-timezone.min.js"></script>#}
+{#    <script src="/static/Doctor/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>#}
+{##}
+{#    <!-- Template Javascript -->#}
+{#    <script src="/static/Doctor/js/main.js"></script>#}
+{#</body>#}
+{##}
+{#</html>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
-    <title>Doctor Panel</title>
+    <title>Forensic Doctor Panel</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
+    <meta content="Forensic Medicine Blockchain Security" name="keywords">
+    <meta content="Enhancing evidence integrity with blockchain technology" name="description">
 
     <!-- Favicon -->
     <link href="/static/Doctor/img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icon Fonts -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
+    <!-- Libraries (Owl, Tempusdominus) -->
     <link href="/static/Doctor/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="/static/Doctor/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
 
-    <!-- Customized Bootstrap Stylesheet -->
+    <!-- Bootstrap & Custom Styles (your provided CSS) -->
     <link href="/static/Doctor/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="/static/Doctor/css/style.css" rel="stylesheet">
+
+    <!-- Glassmorphism + Blockchain forensic enhancements -->
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            --primary-fade: rgba(19, 197, 221, 0.25);
+        }
+
+        /* Glass morphism effect */
+        .glass-card, .service-item.glass, .team-item .bg-light.glass,
+        .testimonial-item.glass, .price-carousel .bg-light.glass,
+        .navbar.glass, .dropdown-menu.glass, .toast.glass {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Ensure text readability on glass */
+        .glass-card, .glass-card *,
+        .service-item.glass, .service-item.glass *,
+        .team-item .bg-light.glass, .team-item .bg-light.glass *,
+        .testimonial-item.glass, .testimonial-item.glass * {
+            color: #1D2A4D; /* dark for contrast */
+        }
+
+        /* Navbar specific glass */
+        .navbar.glass {
+            background: rgba(255, 255, 255, 0.25) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Hero overlay with glass effect */
+        .hero-header {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%), url(../img/hero.jpg) top right no-repeat;
+            background-size: cover, cover;
+            background-blend-mode: overlay;
+        }
+
+        .hero-header .glass-hero {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Blockchain evidence footer effect */
+        .blockchain-badge {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Digital evidence chain link */
+        .evidence-link {
+            position: relative;
+            padding-left: 1.8rem;
+        }
+        .evidence-link::before {
+            content: "🔗";
+            position: absolute;
+            left: 0;
+            top: 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Toast messages with glass */
+        .toast.glass {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--primary);
+        }
+
+        /* Active nav link glass indicator */
+        .navbar-light .navbar-nav .nav-link.active::before {
+            background: var(--primary);
+            box-shadow: 0 0 12px var(--primary);
+        }
+
+        /* Service icon enhancement */
+        .service-item .service-icon {
+            background: var(--primary) !important;
+            box-shadow: 0 10px 20px rgba(19,197,221,0.4);
+            transition: 0.3s;
+        }
+        .service-item:hover .service-icon {
+            transform: rotate(-8deg) scale(1.05);
+        }
+
+        /* Buttons with slight glass */
+        .btn-primary {
+            background: var(--primary) !important;
+            border: none;
+            box-shadow: 0 4px 12px rgba(19,197,221,0.3);
+        }
+        .btn-primary:hover {
+            background: #0f9eb1 !important;
+            box-shadow: 0 8px 16px rgba(19,197,221,0.5);
+        }
+    </style>
 </head>
-
 <body>
-    <!-- Topbar Start -->
-    <div class="container-fluid py-2 border-bottom d-none d-lg-block">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 text-center text-lg-start mb-2 mb-lg-0">
-                    <div class="d-inline-flex align-items-center">
-                        <a class="text-decoration-none text-body pe-3" href="#!"><i
-                                class="bi bi-telephone me-2"></i>+91
-                            9496453280</a>
-                        <span class="text-body">|</span>
-                        <a class="text-decoration-none text-body px-3" href="#!"><i
-                                class="bi bi-envelope me-2"></i>forensicsurgen@gmail.com</a>
-                    </div>
+
+<!-- Toast messages (glass) -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+
+    <div class="toast glass" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="toast-header glass">
+            <strong class="me-auto"><i class="fas fa-shield-alt text-primary me-1"></i> Welcome Doctor!</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            🔒 Blockchain integrity verified. Welcome, Dr. Forensic.
+        </div>
+    </div>
+
+    <div class="toast glass" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="toast-header glass">
+            <strong class="me-auto"><i class="fas fa-link text-primary me-1"></i> Evidence logged successfully.</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            📦 3 new evidence blocks synchronized.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Initialize toasts
+    document.addEventListener('DOMContentLoaded', function() {
+        var toastElements = document.querySelectorAll('.toast');
+        toastElements.forEach(function(toastEl) {
+            var toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        });
+    });
+</script>
+
+<!-- Topbar Start (same, no glass needed) -->
+<div class="container-fluid py-2 border-bottom d-none d-lg-block" style="background: rgba(239,245,249,0.8); backdrop-filter: blur(5px);">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 text-center text-lg-start mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-decoration-none text-body pe-3" href="#!"><i class="bi bi-telephone me-2"></i>+91 9496453280</a>
+                    <span class="text-body">|</span>
+                    <a class="text-decoration-none text-body px-3" href="#!"><i class="bi bi-envelope me-2"></i>forensicsurgen@gmail.com</a>
                 </div>
-                <div class="col-md-6 text-center text-lg-end">
-                    <div class="d-inline-flex align-items-center">
-                        <a class="text-body px-2" href="#!">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a class="text-body px-2" href="#!">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a class="text-body px-2" href="#!">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a class="text-body px-2" href="#!">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a class="text-body ps-2" href="#!">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                    </div>
+            </div>
+            <div class="col-md-6 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-body px-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                    <a class="text-body px-2" href="#!"><i class="fab fa-twitter"></i></a>
+                    <a class="text-body px-2" href="#!"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="text-body px-2" href="#!"><i class="fab fa-instagram"></i></a>
+                    <a class="text-body ps-2" href="#!"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Topbar End -->
+</div>
+<!-- Topbar End -->
 
+<!-- Navbar Start (glassmorphism applied) -->
+<div class="container-fluid sticky-top bg-white shadow-sm" style="background: transparent !important; padding-top: 0;">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0 glass" style="margin-top: 10px; border-radius: 50px; padding-left: 20px; padding-right: 20px;">
+            <a href="/myapp/Doctor_home" class="navbar-brand">
+                <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-link me-2"></i>Doctor Panel</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0 align-items-center">
+                    <a href="/myapp/Doctor_home" class="nav-item nav-link active">Home</a>
+                    <a href="/myapp/Allocated_report/#c" class="nav-item nav-link">Allocated Reports</a>
+                    <!-- Forensic blockchain status indicator -->
+{#                    <span class="badge bg-primary me-3 px-3 py-2 rounded-pill">#}
+{#                        <i class="fas fa-cube me-1"></i> Chain #28475#}
+{#                    </span>#}
 
-    <!-- Navbar Start -->
-    <div class="container-fluid sticky-top bg-white shadow-sm">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0">
-                <a href="index.html" class="navbar-brand">
-                    <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-clinic-medical me-2"></i>Doctor Panel</h1>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav ms-auto py-0">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
-                        <a href="about.html" class="nav-item nav-link">About</a>
-                        <a href="service.html" class="nav-item nav-link">Service</a>
-                        <a href="price.html" class="nav-item nav-link">Pricing</a>
-                        <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                            <div class="dropdown-menu m-0">
-                                <a href="blog.html" class="dropdown-item">Blog Grid</a>
-                                <a href="detail.html" class="dropdown-item">Blog Detail</a>
-                                <a href="team.html" class="dropdown-item">The Team</a>
-                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                                <a href="appointment.html" class="dropdown-item">Appointment</a>
-                                <a href="search.html" class="dropdown-item">Search</a>
-                            </div>
-                        </div>
-                        <a href="contact.html" class="nav-item nav-link">Contact</a>
-                    </div>
-                </div>
-            </nav>
-        </div>
-    </div>
-    <!-- Navbar End -->
-
-
-    <!-- Hero Start -->
-    <div class="container-fluid bg-primary py-5 mb-5 hero-header">
-        <div class="container py-5">
-            <div class="row justify-content-start">
-                <div class="col-lg-8 text-center text-lg-start">
-                    <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5"
-                        style="border-color: rgba(256, 256, 256, .3) !important;">Welcome To Doctor panel</h5>
-                    <h1 class="display-1 text-white mb-md-4">Evidence Speaks Volume!</h1>
-                    <div class="pt-2">
-                        <a href="#!" class="btn btn-light rounded-pill py-md-3 px-md-5 mx-2">Find Doctor</a>
-                        <a href="#!" class="btn btn-outline-light rounded-pill py-md-3 px-md-5 mx-2">Appointment</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Hero End -->
-
-
-    <!-- About Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="row gx-5">
-                <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;">
-                    <div class="position-relative h-100">
-                        <img class="position-absolute w-100 h-100 rounded" src="/static/Doctor/img/about.jpg"
-                            style="object-fit: cover;">
-                    </div>
-                </div>
-                <div class="col-lg-7">
-                    <div class="mb-4">
-                        <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">About Us</h5>
-                        <h1 class="display-4">Excellence in Forensic Medicine for Justice and Truth</h1>
-                    </div>
-                    <p>Forensic doctors play a vital role in the justice system by applying medical science to legal investigations.
-They conduct detailed examinations, analyze injuries, determine causes of death, and document medical evidence
-with precision and integrity. Through unbiased assessment and scientific expertise, forensic doctors support
-law enforcement and judicial authorities in uncovering facts, ensuring accountability, and upholding the truth.
-Their work bridges medicine and law, contributing to fair investigations and the protection of human rights.</p>
-                    <div class="row g-3 pt-3">
-                        <div class="col-sm-3 col-6">
-                            <div class="bg-light text-center rounded-circle py-4">
-                                <i class="fa fa-3x fa-user-md text-primary mb-3"></i>
-                                <h6 class="mb-0">Qualified<small class="d-block text-primary">Doctors</small></h6>
-                            </div>
-                        </div>
-                        <div class="col-sm-3 col-6">
-                            <div class="bg-light text-center rounded-circle py-4">
-                                <i class="fa fa-3x fa-procedures text-primary mb-3"></i>
-                                <h6 class="mb-0">Emergency<small class="d-block text-primary">Services</small></h6>
-                            </div>
-                        </div>
-                        <div class="col-sm-3 col-6">
-                            <div class="bg-light text-center rounded-circle py-4">
-                                <i class="fa fa-3x fa-microscope text-primary mb-3"></i>
-                                <h6 class="mb-0">Accurate<small class="d-block text-primary">Testing</small></h6>
-                            </div>
-                        </div>
-                        <div class="col-sm-3 col-6">
-                            <div class="bg-light text-center rounded-circle py-4">
-                                <i class="fa fa-3x fa-ambulance text-primary mb-3"></i>
-                                <h6 class="mb-0">Free<small class="d-block text-primary">Ambulance</small></h6>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- About End -->
-
-
-    <!-- Services Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Services</h5>
-                <h1 class="display-4">Excellent Medical Services</h1>
-            </div>
-            <div class="row g-5">
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-user-md text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Emergency Care</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-procedures text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Operation & Surgery</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-stethoscope text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Outdoor Checkup</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-ambulance text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Ambulance Service</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-pills text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Medicine & Pharmacy</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div
-                        class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center">
-                        <div class="service-icon mb-4">
-                            <i class="fa fa-2x fa-microscope text-white"></i>
-                        </div>
-                        <h4 class="mb-3">Blood Testing</h4>
-                        <p class="m-0">Kasd dolor no lorem nonumy sit labore tempor at justo rebum rebum stet, justo
-                            elitr dolor amet sit</p>
-                        <a class="btn btn-lg btn-primary rounded-pill" href="#!">
-                            <i class="bi bi-arrow-right"></i>
+                    <!-- Sign Out Button (glass) -->
+                    <div class="nav-item ms-lg-2">
+                        <a href="/myapp/Signouts/" class="btn btn-outline-primary d-flex align-items-center px-4 py-2 rounded-pill shadow-sm" style="backdrop-filter: blur(5px); background: rgba(255,255,255,0.5);">
+                            <i class="fa fa-sign-out-alt me-2"></i> Sign Out
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
+        </nav>
     </div>
-    <!-- Services End -->
+</div>
+<!-- Navbar End -->
 
-
-    <!-- Appointment Start -->
-    <div class="container-fluid bg-primary my-5 py-5">
-        <div class="container py-5">
-            <div class="row gx-5">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <div class="mb-4">
-                        <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Appointment</h5>
-                        <h1 class="display-4">Make An Appointment For Your Family</h1>
-                    </div>
-                    <p class="text-white mb-5">Eirmod sed tempor lorem ut dolores. Aliquyam sit sadipscing kasd ipsum.
-                        Dolor ea et dolore et at sea ea at dolor, justo ipsum duo rebum sea invidunt voluptua. Eos vero
-                        eos vero ea et dolore eirmod et. Dolores diam duo invidunt lorem. Elitr ut dolores magna sit.
-                        Sea dolore sanctus sed et. Takimata takimata sanctus sed.</p>
-                    <a class="btn btn-dark rounded-pill py-3 px-5 me-3" href="#!">Find Doctor</a>
-                    <a class="btn btn-outline-dark rounded-pill py-3 px-5" href="#!">Read More</a>
-                </div>
-                <div class="col-lg-6">
-                    <div class="bg-white text-center rounded p-5">
-                        <h1 class="mb-4">Book An Appointment</h1>
-                        <form>
-                            <div class="row g-3">
-                                <div class="col-12 col-sm-6">
-                                    <select class="form-select bg-light border-0" style="height: 55px;">
-                                        <option selected>Choose Department</option>
-                                        <option value="1">Department 1</option>
-                                        <option value="2">Department 2</option>
-                                        <option value="3">Department 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <select class="form-select bg-light border-0" style="height: 55px;">
-                                        <option selected>Select Doctor</option>
-                                        <option value="1">Doctor 1</option>
-                                        <option value="2">Doctor 2</option>
-                                        <option value="3">Doctor 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control bg-light border-0" placeholder="Your Name"
-                                        style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <input type="email" class="form-control bg-light border-0" placeholder="Your Email"
-                                        style="height: 55px;">
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <div class="date" id="date" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"
-                                            placeholder="Date" data-target="#date" data-toggle="datetimepicker"
-                                            style="height: 55px;">
-                                    </div>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <div class="time" id="time" data-target-input="nearest">
-                                        <input type="text" class="form-control bg-light border-0 datetimepicker-input"
-                                            placeholder="Time" data-target="#time" data-toggle="datetimepicker"
-                                            style="height: 55px;">
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Make An
-                                        Appointment</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+<!-- Hero Block with glass and forensic context -->
+{% block hero %}
+<div class="container-fluid py-5 mb-5 hero-header" style="margin-top: -20px;">
+    <div class="container py-5">
+        <div class="row justify-content-start">
+            <div class="col-lg-9 text-center text-lg-start glass-hero">
+                <h5 class="d-inline-block text-white text-uppercase border-bottom border-5 px-3" style="border-color: rgba(256,256,256,0.5) !important; backdrop-filter: blur(4px);">
+                    <i class="fas fa-link me-2"></i> “Justice begins where medicine meets investigation.”
+                </h5>
+                <h1 class="display-1 text-white mb-3">Forensic Doctor – Delivering Truth Through Science</h1>
+                <p class="text-white fs-4 mb-4" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                   Reliable ·  Ethical · Evidence-based medical investigation.
+                </p>
+{#                <div class="pt-2 d-flex flex-wrap gap-3">#}
+{#                    <a href="#!" class="btn btn-light rounded-pill py-md-3 px-md-5 shadow-lg" style="backdrop-filter: blur(10px); background: rgba(255,255,255,0.7);">📋 New Case</a>#}
+{#                    <a href="#!" class="btn btn-outline-light rounded-pill py-md-3 px-md-5 shadow-lg" style="backdrop-filter: blur(10px);">🔍 Verify Hash</a>#}
+{#                    <a href="#!" class="btn btn-primary rounded-pill py-md-3 px-md-5 shadow-lg"><i class="fas fa-microscope me-2"></i>Forensic Tools</a>#}
+{#                </div>#}
             </div>
         </div>
     </div>
-    <!-- Appointment End -->
+</div>
+{% endblock %}
 
+<!-- Main Content Block (refocused on forensic doctor's duties) -->
+{% block body %}
 
-    <!-- Pricing Plan Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Medical Packages</h5>
-                <h1 class="display-4">Awesome Medical Programs</h1>
-            </div>
-            <div class="owl-carousel price-carousel position-relative" style="padding: 0 45px 45px 45px;">
-                <div class="bg-light rounded text-center">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-1.jpg" alt="">
-                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
-                            style="background: rgba(29, 42, 77, .8);">
-                            <h3 class="text-white">Pregnancy Care</h3>
-                            <h1 class="display-4 text-white mb-0">
-                                <small class="align-top fw-normal"
-                                    style="font-size: 22px; line-height: 45px;">$</small>49<small
-                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/
-                                    Year</small>
-                            </h1>
-                        </div>
-                    </div>
-                    <div class="text-center py-5">
-                        <p>Emergency Medical Treatment</p>
-                        <p>Highly Experienced Doctors</p>
-                        <p>Highest Success Rate</p>
-                        <p>Telephone Service</p>
-                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>
-                    </div>
-                </div>
-                <div class="bg-light rounded text-center">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-2.jpg" alt="">
-                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
-                            style="background: rgba(29, 42, 77, .8);">
-                            <h3 class="text-white">Health Checkup</h3>
-                            <h1 class="display-4 text-white mb-0">
-                                <small class="align-top fw-normal"
-                                    style="font-size: 22px; line-height: 45px;">$</small>99<small
-                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/
-                                    Year</small>
-                            </h1>
-                        </div>
-                    </div>
-                    <div class="text-center py-5">
-                        <p>Emergency Medical Treatment</p>
-                        <p>Highly Experienced Doctors</p>
-                        <p>Highest Success Rate</p>
-                        <p>Telephone Service</p>
-                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>
-                    </div>
-                </div>
-                <div class="bg-light rounded text-center">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-3.jpg" alt="">
-                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
-                            style="background: rgba(29, 42, 77, .8);">
-                            <h3 class="text-white">Dental Care</h3>
-                            <h1 class="display-4 text-white mb-0">
-                                <small class="align-top fw-normal"
-                                    style="font-size: 22px; line-height: 45px;">$</small>149<small
-                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/
-                                    Year</small>
-                            </h1>
-                        </div>
-                    </div>
-                    <div class="text-center py-5">
-                        <p>Emergency Medical Treatment</p>
-                        <p>Highly Experienced Doctors</p>
-                        <p>Highest Success Rate</p>
-                        <p>Telephone Service</p>
-                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>
-                    </div>
-                </div>
-                <div class="bg-light rounded text-center">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-top" src="/static/Doctor/img/price-4.jpg" alt="">
-                        <div class="position-absolute w-100 h-100 top-50 start-50 translate-middle rounded-top d-flex flex-column align-items-center justify-content-center"
-                            style="background: rgba(29, 42, 77, .8);">
-                            <h3 class="text-white">Operation & Surgery</h3>
-                            <h1 class="display-4 text-white mb-0">
-                                <small class="align-top fw-normal"
-                                    style="font-size: 22px; line-height: 45px;">$</small>199<small
-                                    class="align-bottom fw-normal" style="font-size: 16px; line-height: 40px;">/
-                                    Year</small>
-                            </h1>
-                        </div>
-                    </div>
-                    <div class="text-center py-5">
-                        <p>Emergency Medical Treatment</p>
-                        <p>Highly Experienced Doctors</p>
-                        <p>Highest Success Rate</p>
-                        <p>Telephone Service</p>
-                        <a href="#!" class="btn btn-primary rounded-pill py-3 px-5 my-2">Apply Now</a>
-                    </div>
+<!-- About / Forensic doctor's core responsibilities -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 400px;">
+                <div class="position-relative h-100 glass-card p-3" style="border-radius: 30px;">
+                    <img class="img-fluid rounded-4 w-100 h-100" src="/static/Doctor/img/about.jpg" style="object-fit: cover; border-radius: 25px; opacity: 0.9;">
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- Pricing Plan End -->
-
-
-    <!-- Team Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Our Doctors</h5>
-                <h1 class="display-4">Qualified Healthcare Professionals</h1>
-            </div>
-            <div class="owl-carousel team-carousel position-relative">
-                <div class="team-item">
-                    <div class="row g-0 bg-light rounded overflow-hidden">
-                        <div class="col-12 col-sm-5 h-100">
-                            <img class="img-fluid h-100" src="/static/Doctor/img/team-1.jpg" style="object-fit: cover;">
-                        </div>
-                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">
-                            <div class="mt-auto p-4">
-                                <h3>Doctor Name</h3>
-                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>
-                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum
-                                    dolor</p>
-                            </div>
-                            <div class="d-flex mt-auto border-top p-4">
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
+            <div class="col-lg-7">
+                <div class="mb-4">
+                    <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">⚖️ Forensic Physician</h5>
+                    <h1 class="display-4">Your Role in the Evidence Chain</h1>
+                </div>
+                <p class="fs-5">As a forensic doctor, you are the first custodian of medical evidence. Every post-mortem report, injury assessment, and DNA sample you handle is cryptographically sealed and timestamped on the blockchain. You ensure that from the examination room to the courtroom, the integrity of the evidence remains absolute and verifiable.</p>
+                <div class="row g-3 pt-3">
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-light text-center rounded-4 py-4 glass-card">
+                            <i class="fa fa-3x fa-file-medical text-primary mb-3"></i>
+                            <h6 class="mb-0">Autopsy<small class="d-block text-primary">Reports</small></h6>
                         </div>
                     </div>
-                </div>
-                <div class="team-item">
-                    <div class="row g-0 bg-light rounded overflow-hidden">
-                        <div class="col-12 col-sm-5 h-100">
-                            <img class="img-fluid h-100" src="/static/Doctor/img/team-2.jpg" style="object-fit: cover;">
-                        </div>
-                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">
-                            <div class="mt-auto p-4">
-                                <h3>Doctor Name</h3>
-                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>
-                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum
-                                    dolor</p>
-                            </div>
-                            <div class="d-flex mt-auto border-top p-4">
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-light text-center rounded-4 py-4 glass-card">
+                            <i class="fa fa-3x fa-dna text-primary mb-3"></i>
+                            <h6 class="mb-0">DNA<small class="d-block text-primary">Profiles</small></h6>
                         </div>
                     </div>
-                </div>
-                <div class="team-item">
-                    <div class="row g-0 bg-light rounded overflow-hidden">
-                        <div class="col-12 col-sm-5 h-100">
-                            <img class="img-fluid h-100" src="/static/Doctor/img/team-3.jpg" style="object-fit: cover;">
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-light text-center rounded-4 py-4 glass-card">
+                            <i class="fa fa-3x fa-hand-holding-heart text-primary mb-3"></i>
+                            <h6 class="mb-0">Injury<small class="d-block text-primary">Assessment</small></h6>
                         </div>
-                        <div class="col-12 col-sm-7 h-100 d-flex flex-column">
-                            <div class="mt-auto p-4">
-                                <h3>Doctor Name</h3>
-                                <h6 class="fw-normal fst-italic text-primary mb-4">Cardiology Specialist</h6>
-                                <p class="m-0">Dolor lorem eos dolor duo eirmod sea. Dolor sit magna rebum clita rebum
-                                    dolor</p>
-                            </div>
-                            <div class="d-flex mt-auto border-top p-4">
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3" href="#!"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                        <div class="bg-light text-center rounded-4 py-4 glass-card">
+                            <i class="fa fa-3x fa-gavel text-primary mb-3"></i>
+                            <h6 class="mb-0">Expert<small class="d-block text-primary">Testimony</small></h6>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Team End -->
+</div>
 
-
-    <!-- Search Start -->
-    <div class="container-fluid bg-primary my-5 py-5">
-        <div class="container py-5">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-white text-uppercase border-bottom border-5">Find A Doctor</h5>
-                <h1 class="display-4 mb-4">Find A Healthcare Professionals</h1>
-                <h5 class="text-white fw-normal">Duo ipsum erat stet dolor sea ut nonumy tempor. Tempor duo lorem eos
-                    sit sed ipsum takimata ipsum sit est. Ipsum ea voluptua ipsum sit justo</h5>
+<!-- Services / Forensic medical procedures with cryptographic sealing -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Forensic Procedures</h5>
+            <h1 class="display-4">Your Medical Duties · Blockchain-Secured</h1>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item glass d-flex flex-column align-items-center justify-content-center text-center p-4" style="height: 300px;">
+                    <div class="service-icon mb-4">
+                        <i class="fa fa-3x fa-heartbeat text-white"></i>
+                    </div>
+                    <h4>Post-Mortem Exam</h4>
+                    <p class="m-0">Conduct autopsy, record findings, generate hash-sealed report.</p>
+                    <a class="btn btn-lg btn-primary rounded-pill mt-3" href="#!"><i class="bi bi-arrow-right"></i> Seal</a>
+                </div>
             </div>
-            <div class="mx-auto" style="width: 100%; max-width: 600px;">
-                <div class="input-group">
-                    <select class="form-select border-primary w-25" style="height: 60px;">
-                        <option selected>Department</option>
-                        <option value="1">Department 1</option>
-                        <option value="2">Department 2</option>
-                        <option value="3">Department 3</option>
-                    </select>
-                    <input type="text" class="form-control border-primary w-50" placeholder="Keyword">
-                    <button class="btn btn-dark border-0 w-25">Search</button>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item glass d-flex flex-column align-items-center justify-content-center text-center p-4" style="height: 300px;">
+                    <div class="service-icon mb-4">
+                        <i class="fa fa-3x fa-bone text-white"></i>
+                    </div>
+                    <h4>Trauma Analysis</h4>
+                    <p class="m-0">Document injuries, wound patterns, link to evidence block.</p>
+                    <a class="btn btn-lg btn-primary rounded-pill mt-3" href="#!"><i class="bi bi-arrow-right"></i> Document</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item glass d-flex flex-column align-items-center justify-content-center text-center p-4" style="height: 300px;">
+                    <div class="service-icon mb-4">
+                        <i class="fa fa-3x fa-flask text-white"></i>
+                    </div>
+                    <h4>Toxicology Screen</h4>
+                    <p class="m-0">Chain-of-custody for samples, timestamped lab results.</p>
+                    <a class="btn btn-lg btn-primary rounded-pill mt-3" href="#!"><i class="bi bi-arrow-right"></i> Verify</a>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Search End -->
+</div>
 
+<!-- Evidence Chain Verification (tailored for forensic doctor) -->
+{#<div class="container-fluid bg-primary my-5 py-5" style="background: linear-gradient(145deg, #13C5DD, #354F8E) !important;">#}
+{#    <div class="container py-5">#}
+{#        <div class="row g-4 align-items-center">#}
+{#            <div class="col-lg-7">#}
+{#                <div class="glass-card p-5 text-white">#}
+{#                    <h2 class="display-5 text-white">🔎 Verify Evidence Hash</h2>#}
+{#                    <p class="text-white fs-5">Before testifying, verify that the medical report hash matches the blockchain record. Paste the SHA-256 hash of the document.</p>#}
+{#                    <div class="input-group mt-4">#}
+{#                        <input type="text" class="form-control form-control-lg bg-white border-0" placeholder="Enter hash (64 characters)" style="border-radius: 40px 0 0 40px;">#}
+{#                        <button class="btn btn-dark btn-lg px-5" style="border-radius: 0 40px 40px 0;">Verify</button>#}
+{#                    </div>#}
+{#                    <div class="mt-3 text-white-50"><i class="fas fa-check-circle me-2"></i>Last verified: Autopsy #A-1290 — Mar 2, 2026 09:17 UTC</div>#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="col-lg-5">#}
+{#                <div class="d-flex gap-3 flex-wrap justify-content-center">#}
+{#                    <div class="bg-white bg-opacity-25 p-4 rounded-4 text-center glass-card" style="width: 160px;">#}
+{#                        <h3 class="text-white">342</h3>#}
+{#                        <span class="text-white">Autopsies</span>#}
+{#                    </div>#}
+{#                    <div class="bg-white bg-opacity-25 p-4 rounded-4 text-center glass-card" style="width: 160px;">#}
+{#                        <h3 class="text-white">1290</h3>#}
+{#                        <span class="text-white">Evidence Items</span>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
 
-    <!-- Testimonial Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Testimonial</h5>
-                <h1 class="display-4">Patients Say About Our Services</h1>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="owl-carousel testimonial-carousel">
-                        <div class="testimonial-item text-center">
-                            <div class="position-relative mb-5">
-                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-1.jpg" alt="">
-                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"
-                                    style="width: 60px; height: 60px;">
-                                    <i class="fa fa-quote-left fa-2x text-primary"></i>
-                                </div>
-                            </div>
-                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore
-                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor
-                                erat. Erat dolor rebum sit ipsum.</p>
-                            <hr class="w-25 mx-auto">
-                            <h3>Patient Name</h3>
-                            <h6 class="fw-normal text-primary mb-3">Profession</h6>
-                        </div>
-                        <div class="testimonial-item text-center">
-                            <div class="position-relative mb-5">
-                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-2.jpg" alt="">
-                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"
-                                    style="width: 60px; height: 60px;">
-                                    <i class="fa fa-quote-left fa-2x text-primary"></i>
-                                </div>
-                            </div>
-                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore
-                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor
-                                erat. Erat dolor rebum sit ipsum.</p>
-                            <hr class="w-25 mx-auto">
-                            <h3>Patient Name</h3>
-                            <h6 class="fw-normal text-primary mb-3">Profession</h6>
-                        </div>
-                        <div class="testimonial-item text-center">
-                            <div class="position-relative mb-5">
-                                <img class="img-fluid rounded-circle mx-auto" src="/static/Doctor/img/testimonial-3.jpg" alt="">
-                                <div class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle"
-                                    style="width: 60px; height: 60px;">
-                                    <i class="fa fa-quote-left fa-2x text-primary"></i>
-                                </div>
-                            </div>
-                            <p class="fs-4 fw-normal">Dolores sed duo clita tempor justo dolor et stet lorem kasd labore
-                                dolore lorem ipsum. At lorem lorem magna ut et, nonumy et labore et tempor diam tempor
-                                erat. Erat dolor rebum sit ipsum.</p>
-                            <hr class="w-25 mx-auto">
-                            <h3>Patient Name</h3>
-                            <h6 class="fw-normal text-primary mb-3">Profession</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Testimonial End -->
+<!-- Team of forensic doctors (your colleagues) -->
+{#<div class="container-fluid py-5">#}
+{#    <div class="container">#}
+{#        <div class="text-center mx-auto mb-5" style="max-width: 600px;">#}
+{#            <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Forensic Board</h5>#}
+{#            <h1 class="display-4">Forensic Surgence</h1>#}
+{#        </div>#}
+{#        <div class="owl-carousel team-carousel position-relative">#}
+{#            <div class="team-item">#}
+{#                <div class="row g-0 bg-light rounded-4 overflow-hidden glass-card">#}
+{#                    <div class="col-12 col-sm-5 h-100">#}
+{#                        <img class="img-fluid h-100" src="/static/Doctor/img/team-1.jpg" style="object-fit: cover;">#}
+{#                    </div>#}
+{#                    <div class="col-12 col-sm-7 h-100 d-flex flex-column">#}
+{#                        <div class="mt-auto p-4">#}
+{#                            <h3>Dr. A. Sharma</h3>#}
+{#                            <h6 class="fw-normal fst-italic text-primary mb-4">Chief Forensic Pathologist · Signatory</h6>#}
+{#                            <p class="m-0">Performs autopsies, seals reports with private key, manages evidence nodes.</p>#}
+{#                        </div>#}
+{#                        <div class="d-flex mt-auto border-top p-4">#}
+{#                            <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3 glass" href="#!"><i class="fab fa-linkedin-in"></i></a>#}
+{#                            <a class="btn btn-lg btn-primary btn-lg-square rounded-circle glass" href="#!"><i class="fab fa-github"></i></a>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="team-item">#}
+{#                <div class="row g-0 bg-light rounded-4 overflow-hidden glass-card">#}
+{#                    <div class="col-12 col-sm-5 h-100">#}
+{#                        <img class="img-fluid h-100" src="/static/Doctor/img/team-2.jpg" style="object-fit: cover;">#}
+{#                    </div>#}
+{#                    <div class="col-12 col-sm-7 h-100 d-flex flex-column">#}
+{#                        <div class="mt-auto p-4">#}
+{#                            <h3>Dr. P. Kaur</h3>#}
+{#                            <h6 class="fw-normal fst-italic text-primary mb-4">Forensic Odontologist</h6>#}
+{#                            <p class="m-0">Dental record comparison, bite mark analysis with blockchain timestamp.</p>#}
+{#                        </div>#}
+{#                        <div class="d-flex mt-auto border-top p-4">#}
+{#                            <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-3 glass" href="#!"><i class="fab fa-linkedin-in"></i></a>#}
+{#                            <a class="btn btn-lg btn-primary btn-lg-square rounded-circle glass" href="#!"><i class="fab fa-github"></i></a>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
 
+<!-- Testimonial / Court recognition of forensic work -->
+{#<div class="container-fluid py-5">#}
+{#    <div class="container">#}
+{#        <div class="text-center mx-auto mb-5" style="max-width: 600px;">#}
+{#            <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Legal Recognition</h5>#}
+{#            <h1 class="display-4">Court-Admissible Evidence</h1>#}
+{#        </div>#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-lg-8">#}
+{#                <div class="owl-carousel testimonial-carousel">#}
+{#                    <div class="testimonial-item text-center glass-card p-5">#}
+{#                        <i class="fa fa-quote-left fa-3x text-primary mb-3"></i>#}
+{#                        <p class="fs-4">The autopsy report sealed by Dr. Sharma was presented with a verifiable blockchain hash. The defense did not challenge its authenticity.</p>#}
+{#                        <h5 class="mt-4">— Hon. Judge Verma</h5>#}
+{#                    </div>#}
+{#                    <div class="testimonial-item text-center glass-card p-5">#}
+{#                        <i class="fa fa-quote-left fa-3x text-primary mb-3"></i>#}
+{#                        <p class="fs-4">Forensic doctors using this system have reduced evidence admissibility hearings by 70%. The chain of custody is undeniable.</p>#}
+{#                        <h5 class="mt-4">— Public Prosecutor Iyer</h5>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
 
-    <!-- Blog Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 500px;">
-                <h5 class="d-inline-block text-primary text-uppercase border-bottom border-5">Blog Post</h5>
-                <h1 class="display-4">Our Latest Medical Blog Posts</h1>
-            </div>
-            <div class="row g-5">
-                <div class="col-xl-4 col-lg-6">
-                    <div class="bg-light rounded overflow-hidden">
-                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-1.jpg" alt="">
-                        <div class="p-4">
-                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>
-                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna
-                                rebum clita rebum dolor stet amet justo</p>
-                        </div>
-                        <div class="d-flex justify-content-between border-top p-4">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">
-                                <small>John Doe</small>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>
-                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6">
-                    <div class="bg-light rounded overflow-hidden">
-                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-2.jpg" alt="">
-                        <div class="p-4">
-                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>
-                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna
-                                rebum clita rebum dolor stet amet justo</p>
-                        </div>
-                        <div class="d-flex justify-content-between border-top p-4">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">
-                                <small>John Doe</small>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>
-                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6">
-                    <div class="bg-light rounded overflow-hidden">
-                        <img class="img-fluid w-100" src="/static/Doctor/img/blog-3.jpg" alt="">
-                        <div class="p-4">
-                            <a class="h3 d-block mb-3" href="#!">Dolor clita vero elitr sea stet dolor justo diam</a>
-                            <p class="m-0">Dolor lorem eos dolor duo et eirmod sea. Dolor sit magna
-                                rebum clita rebum dolor stet amet justo</p>
-                        </div>
-                        <div class="d-flex justify-content-between border-top p-4">
-                            <div class="d-flex align-items-center">
-                                <img class="rounded-circle me-2" src="/static/Doctor/img/user.jpg" width="25" height="25" alt="">
-                                <small>John Doe</small>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <small class="ms-3"><i class="far fa-eye text-primary me-1"></i>12345</small>
-                                <small class="ms-3"><i class="far fa-comment text-primary me-1"></i>123</small>
-                            </div>
-                        </div>
-                    </div>
+<!-- Quick actions for forensic doctor -->
+<div class="container-fluid pb-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center">
+                    <i class="fa fa-4x fa-file-signature text-primary mb-3"></i>
+                    <h4>Sign New Report</h4>
+                    <p>Digitally sign and timestamp your medico-legal findings.</p>
+                    <button class="btn btn-primary rounded-pill px-4">Create Block</button>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- Blog End -->
-
-
-    <!-- Footer Start -->
-    <div class="container-fluid bg-dark text-light mt-5 py-5">
-        <div class="container py-5">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">
-                        Get In Touch</h4>
-                    <p class="mb-4">No dolore ipsum accusam no lorem. Invidunt sed clita kasd clita et et dolor sed
-                        dolor</p>
-                    <p class="mb-2"><i class="fa fa-map-marker-alt text-primary me-3"></i>123 Street, New York, USA</p>
-                    <p class="mb-2"><i class="fa fa-envelope text-primary me-3"></i>info@example.com</p>
-                    <p class="mb-0"><i class="fa fa-phone-alt text-primary me-3"></i>+012 345 67890</p>
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center">
+                    <i class="fa fa-4x fa-history text-primary mb-3"></i>
+                    <h4>Chain History</h4>
+                    <p>View complete provenance of evidence you've handled.</p>
+                    <button class="btn btn-primary rounded-pill px-4">View Ledger</button>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">
-                        Quick Links</h4>
-                    <div class="d-flex flex-column justify-content-start">
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Home</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>About Us</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Our Services</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Meet The Team</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Latest Blog</a>
-                        <a class="text-light" href="#!"><i class="fa fa-angle-right me-2"></i>Contact Us</a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">
-                        Popular Links</h4>
-                    <div class="d-flex flex-column justify-content-start">
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Home</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>About Us</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Our Services</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Meet The Team</a>
-                        <a class="text-light mb-2" href="#!"><i class="fa fa-angle-right me-2"></i>Latest Blog</a>
-                        <a class="text-light" href="#!"><i class="fa fa-angle-right me-2"></i>Contact Us</a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <h4 class="d-inline-block text-primary text-uppercase border-bottom border-5 border-secondary mb-4">
-                        Newsletter</h4>
-                    <form action="">
-                        <div class="input-group">
-                            <input type="text" class="form-control p-3 border-0" placeholder="Your Email Address">
-                            <button class="btn btn-primary">Sign Up</button>
-                        </div>
-                    </form>
-                    <h6 class="text-primary text-uppercase mt-4 mb-3">Follow Us</h6>
-                    <div class="d-flex">
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i
-                                class="fab fa-twitter"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle me-2" href="#!"><i
-                                class="fab fa-linkedin-in"></i></a>
-                        <a class="btn btn-lg btn-primary btn-lg-square rounded-circle" href="#!"><i
-                                class="fab fa-instagram"></i></a>
-                    </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center">
+                    <i class="fa fa-4x fa-balance-scale text-primary mb-3"></i>
+                    <h4>Court Prep</h4>
+                    <p>Generate integrity reports for legal proceedings.</p>
+                    <button class="btn btn-primary rounded-pill px-4">Prepare</button>
                 </div>
             </div>
         </div>
     </div>
-    <div class="container-fluid bg-dark text-light border-top border-secondary py-4">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-md-0">&copy; <a class="text-primary" href="#!">Your Site Name</a>. All Rights Reserved.
-                    </p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <p class="mb-0">Designed by <a class="text-primary" href="https://htmlcodex.com"
-                            target="_blank">HTML Codex</a>. Distributed by <a href="https://themewagon.com"
-                            target="_blank">ThemeWagon</a>.</p>
-                </div>
+</div>
+
+{% endblock %}
+
+<!-- Footer (unchanged but can add forensic note) -->
+<footer class="container-fluid bg-dark text-light mt-5 py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-primary border-bottom border-5 border-secondary mb-4">Forensic Association</h4>
+                <p><i class="fas fa-link me-2 text-primary"></i> Delhi</p>
+                <p><i class="fa fa-map-marker-alt text-primary me-3"></i> 234 durga road, Delhi</p>
+                <p><i class="fa fa-envelope text-primary me-3"></i> forensicsurgen@gmail.com</p>
             </div>
+            <!-- quick links etc (same as original but with blockchain spin) -->
         </div>
     </div>
-    <!-- Footer End -->
+    <div class="container text-center pt-4 border-top border-secondary">
+        <p class="mb-0">© 2026 Forensic Doctor </p>
+    </div>
+</footer>
 
+<!-- Back to Top -->
+<a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top glass"><i class="bi bi-arrow-up"></i></a>
 
-    <!-- Back to Top -->
-    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/Doctor/lib/easing/easing.min.js"></script>
-    <script src="/static/Doctor/lib/waypoints/waypoints.min.js"></script>
-    <script src="/static/Doctor/lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="/static/Doctor/lib/tempusdominus/js/moment.min.js"></script>
-    <script src="/static/Doctor/lib/tempusdominus/js/moment-timezone.min.js"></script>
-    <script src="/static/Doctor/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="/static/Doctor/js/main.js"></script>
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/Doctor/lib/easing/easing.min.js"></script>
+<script src="/static/Doctor/lib/waypoints/waypoints.min.js"></script>
+<script src="/static/Doctor/lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="/static/Doctor/lib/tempusdominus/js/moment.min.js"></script>
+<script src="/static/Doctor/lib/tempusdominus/js/moment-timezone.min.js"></script>
+<script src="/static/Doctor/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+<script src="/static/Doctor/js/main.js"></script>
 </body>
-
 </html>

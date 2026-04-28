@@ -1,73 +1,527 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Registration Form</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{#{% extends 'Admin/adminindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4" id="a">Edit Hospital</h2>#}
+{#    <form action="/myapp/Hospital_edit_post/" method="post">#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.name }}" id="name" name="name" required>#}
+{#          <input type="hidden" class="form-control" value="{{ data.id }}" id="name" name="id" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" class="form-control" id="email" value="{{ data.email }}" name="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone" value="{{ data.phone }}" name="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="place" class="col-sm-4 ">Place</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="place" value="{{ data.place }}" name="place" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="city" class="col-sm-4 ">District</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="district" value="{{ data.district }}" name="district" required>#}
+{#        </div>#}
+{#      </div>#}
+{#       <div class="row mb-3">#}
+{#        <label for="post" class="col-sm-4 ">Post</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="post" value="{{ data.post }}" name="post" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#         <div class="row mb-3">#}
+{#        <label for="licenseno" class="col-sm-4 ">Licenseno</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="licenseno" value="{{ data.licenseno }}" name="licenseno" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Edit Hospital</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{##}
+{#  {% block hero %}#}
+{##}
+{##}
+{#    <!-- Hero Section -->#}
+{#    <section id="hero" class="hero section dark-background">#}
+{##}
+{#      <img src="/static/Admin/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">#}
+{##}
+{#      <div class="container d-flex flex-column align-items-center">#}
+{#        <h2 data-aos="fade-up" data-aos-delay="100" align="center"> Hospital</h2>#}
+{#        <p data-aos="fade-up" data-aos-delay="200">The Chain of Custody Starts Here.</p>#}
+{#        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">#}
+{#          <a href="#about" class="btn-get-started">Get Started</a>#}
+{#          <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#    </section>#}
+{#        {% endblock %}#}
+{##}
+{##}
+{##}
+{#  {% block title %}#}
+{##}
+{#  <title>Edit Hospital </title>#}
+{#  {% endblock %}#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
 
-</head>
-<body>
-  <div class="container">
-    <h2 class="mb-4">Edit Hospital</h2>
-    <form>
-
-      <div class="row mb-3">
-        <label for="name" class="col-sm-4 ">Full Name</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="name" required>
-        </div>
-      </div>
 
 
-      <div class="row mb-3">
-        <label for="email" class="col-sm-4 ">Email address</label>
-        <div class="col-sm-8">
-          <input type="email" class="form-control" id="email" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="phone" class="col-sm-4 ">Phone Number</label>
-        <div class="col-sm-8">
-          <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="place" class="col-sm-4 ">Place</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="place" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="city" class="col-sm-4 ">District</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="city" required>
-        </div>
-      </div>
-       <div class="row mb-3">
-        <label for="post" class="col-sm-4 ">Post</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="post" required>
-        </div>
-      </div>
-
-         <div class="row mb-3">
-        <label for="licenseno" class="col-sm-4 ">Licenseno</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="licenseno" required>
-        </div>
-      </div>
 
 
-      <div class="row mb-3">
-        <div class="offset-sm-4 col-sm-8">
-          <button type="submit" class="btn btn-primary">Edit Hospital</button>
-        </div>
-      </div>
-    </form>
+
+{% extends 'Admin/adminindex.html' %}
+
+{% block title %}
+<title>Edit Hospital</title>
+{% endblock %}
+
+{% block hero %}
+<!-- Hero Section (overridden with hospital theme) -->
+<section id="hero" class="hero section dark-background">
+  <img src="/static/Admin/assets/img/admin.png" alt="" data-aos="fade-in">
+  <div class="container d-flex flex-column align-items-center">
+    <h2 data-aos="fade-up" data-aos-delay="100" align="center">🏥 Edit Hospital</h2>
+    <p data-aos="fade-up" data-aos-delay="200">Update hospital information – chain of custody starts here</p>
+    <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+      <a href="#edit-hospital-form" class="btn-get-started">Update now</a>
+    </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</section>
+{% endblock %}
+
+{% block body %}
+<!-- custom glassmorphism + validation styles (extends main.css) -->
+<style>
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+    padding: 2.2rem 2rem;
+    transition: all 0.2s ease;
+  }
+  .glass-panel:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .glass-panel h2 {
+    color: #1e2b37;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-left: 5px solid var(--accent-color, #ff4a17);
+    padding-left: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+  }
+  .glass-panel label {
+    font-weight: 600;
+    color: #1a2c3b;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+  }
+  .glass-panel .form-control {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 18px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+    font-weight: 500;
+    color: #11212e;
+    transition: all 0.2s;
+    padding-left: 1rem;
+  }
+  .glass-panel .form-control:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--accent-color, #ff4a17);
+    box-shadow: 0 0 0 0.25rem rgba(255, 74, 23, 0.25);
+    outline: none;
+  }
+  .glass-panel .btn-primary {
+    background: var(--accent-color, #ff4a17);
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 18px rgba(255, 74, 23, 0.3);
+    transition: 0.2s;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .glass-panel .btn-primary:hover {
+    background: #e63b08;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 74, 23, 0.4);
+  }
+  .invalid-feedback {
+    font-weight: 600;
+    color: #b02a1a;
+    background: rgba(255,255,240,0.7);
+    border-radius: 30px;
+    padding: 0.3rem 1rem;
+    margin-top: 0.3rem;
+    display: inline-block;
+    backdrop-filter: blur(3px);
+    width: 100%;
+  }
+  .was-validated .form-control:invalid, .form-control.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+  }
+  .was-validated .form-control:valid, .form-control.is-valid {
+    border-color: #28a745 !important;
+  }
+  /* toast messages from base are preserved */
+  @media (max-width: 768px) {
+    .glass-panel { padding: 1.5rem 1rem; }
+  }
+</style>
+
+<!-- django messages appear as toasts from base template (already included) -->
+<!-- main edit form with glass effect and real-time validation -->
+<div class="container my-5" id="edit-hospital-form">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="glass-panel" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="mb-4"><i class="bi bi-pencil-square me-2" style="color: var(--accent-color);"></i> Edit Hospital</h2>
+
+        <form action="/myapp/Hospital_edit_post/" method="post" id="hospitalEditForm" name="hospitalEditForm" novalidate>
+          {% csrf_token %}
+
+          <!-- hidden ID field -->
+          <input type="hidden" name="id" value="{{ data.id }}">
+
+          <!-- full name -->
+          <div class="row mb-4 align-items-center">
+            <label for="name" class="col-sm-4 col-form-label fw-semibold">🏛️ Full name</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="name" name="name" value="{{ data.name }}" placeholder="e.g., City General Hospital" required>
+              <div class="invalid-feedback">Please enter the hospital name.</div>
+            </div>
+          </div>
+
+          <!-- email with validation -->
+          <div class="row mb-4 align-items-center">
+            <label for="email" class="col-sm-4 col-form-label fw-semibold">📧 Email address</label>
+            <div class="col-sm-8">
+              <input type="email" class="form-control" id="email" name="email" value="{{ data.email }}" placeholder="hospital@example.com" required
+                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+              <div class="invalid-feedback" id="emailError">Enter a valid email address (e.g., name@domain.com).</div>
+            </div>
+          </div>
+
+          <!-- phone (10 digits) -->
+          <div class="row mb-4 align-items-center">
+            <label for="phone" class="col-sm-4 col-form-label fw-semibold">📞 Phone number</label>
+            <div class="col-sm-8">
+              <input type="tel" class="form-control" id="phone" name="phone" value="{{ data.phone }}" placeholder="10 digit mobile" required
+                     pattern="[0-9]{10}" maxlength="10" inputmode="numeric">
+              <div class="invalid-feedback" id="phoneError">Phone must be exactly 10 digits (0-9).</div>
+            </div>
+          </div>
+
+          <!-- place -->
+          <div class="row mb-4 align-items-center">
+            <label for="place" class="col-sm-4 col-form-label fw-semibold">📍 Place / locality</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="place" name="place" value="{{ data.place }}" placeholder="e.g., Sector 62" required>
+              <div class="invalid-feedback">Place is required.</div>
+            </div>
+          </div>
+
+          <!-- district -->
+          <div class="row mb-4 align-items-center">
+            <label for="district" class="col-sm-4 col-form-label fw-semibold">🗺️ District</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="district" name="district" value="{{ data.district }}" placeholder="e.g., Gautam Buddh Nagar" required>
+              <div class="invalid-feedback">District is required.</div>
+            </div>
+          </div>
+
+          <!-- post -->
+          <div class="row mb-4 align-items-center">
+            <label for="post" class="col-sm-4 col-form-label fw-semibold">📮 Post office</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="post" name="post" value="{{ data.post }}" placeholder="e.g., Phase 2" required>
+              <div class="invalid-feedback">Post office is required.</div>
+            </div>
+          </div>
+
+          <!-- license number -->
+          <div class="row mb-4 align-items-center">
+            <label for="licenseno" class="col-sm-4 col-form-label fw-semibold">🔖 License No.</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="licenseno" name="licenseno" value="{{ data.licenseno }}" placeholder="e.g., HOSP/2024/00123" required>
+              <div class="invalid-feedback">License number is required.</div>
+            </div>
+          </div>
+
+          <!-- submit -->
+          <div class="row mt-5">
+            <div class="offset-sm-4 col-sm-8 d-grid">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn"><i class="bi bi-check-circle me-2"></i>Update Hospital</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- client‑side validation script (Bootstrap style + real‑time indicators) -->
+<script>
+  (function() {
+    'use strict';
+
+    // Helper validation functions
+    function validateEmail(email) {
+      const re = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+      return re.test(email.trim());
+    }
+
+    function validatePhone(phone) {
+      const re = /^[0-9]{10}$/;
+      return re.test(phone.trim());
+    }
+
+    function validateTextField(input, errorMessage) {
+      if (input.value.trim() === '') {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        return false;
+      } else {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+        return true;
+      }
+    }
+
+    const form = document.getElementById('hospitalEditForm');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const nameInput = document.getElementById('name');
+    const placeInput = document.getElementById('place');
+    const districtInput = document.getElementById('district');
+    const postInput = document.getElementById('post');
+    const licensenoInput = document.getElementById('licenseno');
+
+    // Real-time validation functions
+    window.validateEmailField = function() {
+      const value = emailInput.value.trim();
+      if (value === '') {
+        emailInput.classList.add('is-invalid');
+        emailInput.classList.remove('is-valid');
+        document.getElementById('emailError').textContent = 'Email address is required.';
+        return false;
+      } else if (!validateEmail(value)) {
+        emailInput.classList.add('is-invalid');
+        emailInput.classList.remove('is-valid');
+        document.getElementById('emailError').textContent = 'Enter a valid email address (e.g., name@domain.com).';
+        return false;
+      } else {
+        emailInput.classList.remove('is-invalid');
+        emailInput.classList.add('is-valid');
+        return true;
+      }
+    };
+
+    window.validatePhoneField = function() {
+      const value = phoneInput.value.trim();
+      if (value === '') {
+        phoneInput.classList.add('is-invalid');
+        phoneInput.classList.remove('is-valid');
+        document.getElementById('phoneError').textContent = 'Phone number is required.';
+        return false;
+      } else if (!validatePhone(value)) {
+        phoneInput.classList.add('is-invalid');
+        phoneInput.classList.remove('is-valid');
+        document.getElementById('phoneError').textContent = 'Phone must be exactly 10 digits (0-9).';
+        return false;
+      } else {
+        phoneInput.classList.remove('is-invalid');
+        phoneInput.classList.add('is-valid');
+        return true;
+      }
+    };
+
+    // Add real-time validation listeners
+    emailInput.addEventListener('input', validateEmailField);
+    emailInput.addEventListener('blur', validateEmailField);
+
+    phoneInput.addEventListener('input', validatePhoneField);
+    phoneInput.addEventListener('blur', validatePhoneField);
+
+    nameInput.addEventListener('input', function() {
+      validateTextField(this, 'Please enter the hospital name.');
+    });
+    nameInput.addEventListener('blur', function() {
+      validateTextField(this, 'Please enter the hospital name.');
+    });
+
+    placeInput.addEventListener('input', function() {
+      validateTextField(this, 'Place is required.');
+    });
+    placeInput.addEventListener('blur', function() {
+      validateTextField(this, 'Place is required.');
+    });
+
+    districtInput.addEventListener('input', function() {
+      validateTextField(this, 'District is required.');
+    });
+    districtInput.addEventListener('blur', function() {
+      validateTextField(this, 'District is required.');
+    });
+
+    postInput.addEventListener('input', function() {
+      validateTextField(this, 'Post office is required.');
+    });
+    postInput.addEventListener('blur', function() {
+      validateTextField(this, 'Post office is required.');
+    });
+
+    licensenoInput.addEventListener('input', function() {
+      validateTextField(this, 'License number is required.');
+    });
+    licensenoInput.addEventListener('blur', function() {
+      validateTextField(this, 'License number is required.');
+    });
+
+    // Restrict phone to digits and limit length
+    phoneInput.addEventListener('keypress', function(e) {
+      const char = String.fromCharCode(e.charCode);
+      if (!/[0-9]/.test(char)) {
+        e.preventDefault();
+      }
+    });
+
+    phoneInput.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const pasted = (e.clipboardData || window.clipboardData).getData('text');
+      const digits = pasted.replace(/\D/g, '').slice(0, 10);
+      this.value = digits;
+      validatePhoneField();
+    });
+
+    // Initial validation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Validate all fields initially (shows valid state for pre-filled data)
+      validateEmailField();
+      validatePhoneField();
+      validateTextField(nameInput, 'Please enter the hospital name.');
+      validateTextField(placeInput, 'Place is required.');
+      validateTextField(districtInput, 'District is required.');
+      validateTextField(postInput, 'Post office is required.');
+      validateTextField(licensenoInput, 'License number is required.');
+    });
+
+    // Override form submission
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();  // Always prevent default
+      event.stopPropagation();
+
+      let isValid = true;
+
+      // Validate all fields
+      if (!validateEmailField()) isValid = false;
+      if (!validatePhoneField()) isValid = false;
+      if (!validateTextField(nameInput, 'Please enter the hospital name.')) isValid = false;
+      if (!validateTextField(placeInput, 'Place is required.')) isValid = false;
+      if (!validateTextField(districtInput, 'District is required.')) isValid = false;
+      if (!validateTextField(postInput, 'Post office is required.')) isValid = false;
+      if (!validateTextField(licensenoInput, 'License number is required.')) isValid = false;
+
+      form.classList.add('was-validated');
+
+      if (isValid) {
+        // If valid, submit the form programmatically
+        const submitForm = document.createElement('form');
+        submitForm.method = 'post';
+        submitForm.action = '/myapp/Hospital_edit_post/';
+
+        // Copy all form data
+        const formData = new FormData(form);
+        for (let pair of formData.entries()) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = pair[0];
+          input.value = pair[1];
+          submitForm.appendChild(input);
+        }
+
+        // Add CSRF token
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = 'csrfmiddlewaretoken';
+        csrfInput.value = csrfToken;
+        submitForm.appendChild(csrfInput);
+
+        document.body.appendChild(submitForm);
+        submitForm.submit();
+      }
+    }, false);
+
+    // Prevent invalid submission on enter key
+    form.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  })();
+</script>
+
+<!-- messages appear as toasts from base template, no extra code needed -->
+{% endblock %}

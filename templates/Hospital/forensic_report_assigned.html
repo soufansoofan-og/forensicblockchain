@@ -1,0 +1,1035 @@
+{#{% extends 'Hospital/adminindex.html' %}#}
+{##}
+{#{% block body %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Forensic Report Assigned</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4">Forensic Report</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Request</th>#}
+{#          <th>Date</th>#}
+{#          <th>Status</th>#}
+{#          <th>Hospital</th>#}
+{#          <th>Action</th>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#       {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.REQUEST.POLICE.name }}<br><br>#}
+{#              {{ i.REQUEST.POLICE.phone }}#}
+{#          </td>#}
+{#          <td>{{ i.date}}</td>#}
+{#          <td>{{ i.status }}</td>#}
+{#          <td>{{ i.HOSPITAL.name}}<br><br>#}
+{#              {{ i.HOSPITAL.phone}}#}
+{#          </td>#}
+{#          <td>#}
+{#              <a href="/myapp/Assign_lab/{{ i.id }}#mn">Assign</a> <br>#}
+{#              <a href="/myapp/view_assigned_lab/{{ i.id }}#xy">View Assigned Lab</a>#}
+{##}
+{#          </td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{# {% block hero %}#}
+{#    <!-- Hero Section with forensic focus & glass elements -->#}
+{#    <section id="hero" class="hero section">#}
+{#      <div class="container" data-aos="fade-up" data-aos-delay="100">#}
+{#        <div class="row align-items-center">#}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-content">#}
+{#              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">#}
+{#                <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>#}
+{#              </div>#}
+{##}
+{#              <h1 data-aos="fade-right" data-aos-delay="300">#}
+{#                Navigating <span class="highlight"> Complexity with Clarity </span> and Care#}
+{#              </h1>#}
+{##}
+{#              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">#}
+{#                Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.#}
+{#              </p>#}
+{##}
+{#              <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>#}
+{#              </div>#}
+{##}
+{#              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">#}
+{#                <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">Book Medico‑legal Consult</a>#}
+{#              </div>#}
+{##}
+{#              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">#}
+{#                <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>#}
+{#                <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{##}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">#}
+{#              <div class="main-image glass-panel"> <!-- added glass panel -->#}
+{#                <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">#}
+{#                <div class="floating-card appointment-card glass-card">#}
+{#                  <div class="card-icon"><i class="bi bi-calendar-check"></i></div>#}
+{#                  <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>#}
+{#                </div>#}
+{#                <div class="floating-card rating-card glass-card">#}
+{#                  <div class="card-content">#}
+{#                    <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>#}
+{#                    <h6>4.9/5</h6><small>586 reviews</small>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#              <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section><!-- /Hero -->#}
+{#    {% endblock %}#}
+
+
+
+
+
+
+
+{% extends 'Hospital/index.html' %}
+
+{% block hero %}
+<!-- Hero Section with forensic focus & glass elements -->
+<section id="hero" class="hero section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+            <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>
+            <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>
+            <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>
+          </div>
+
+          <h1 data-aos="fade-right" data-aos-delay="300">
+            Navigating <span class="highlight"> Complexity with Clarity </span> and Care
+          </h1>
+
+          <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+            Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.
+          </p>
+
+          <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>
+          </div>
+
+          <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+            <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">View doctors</a>
+          </div>
+
+          <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+            <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+          <div class="main-image glass-panel">
+            <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">
+            <div class="floating-card appointment-card glass-card">
+              <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+              <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>
+            </div>
+            <div class="floating-card rating-card glass-card">
+              <div class="card-content">
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <h6>4.9/5</h6><small>586 reviews</small>
+              </div>
+            </div>
+          </div>
+          <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- /Hero -->
+{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forensic Report Assignment</title>
+    <!-- Bootstrap CSS -->
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Glass morphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            margin: 30px 0;
+        }
+
+        .glass-heading {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .glass-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .glass-table-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            overflow-x: auto;
+        }
+
+        .glass-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .glass-table thead th {
+            background: rgba(23, 92, 221, 0.2);
+            backdrop-filter: blur(5px);
+            color: var(--heading-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .glass-table tbody tr {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            border-radius: 15px;
+        }
+
+        .glass-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-table tbody td {
+            padding: 15px;
+            color: var(--default-color);
+            border: none;
+            vertical-align: middle;
+        }
+
+        .glass-table tbody td:first-child {
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+
+        .glass-table tbody td:last-child {
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        /* Fix for table column alignment - 6 columns */
+        .glass-table th,
+        .glass-table td {
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .glass-table th:nth-child(1), .glass-table td:nth-child(1) { width: 5%; text-align: center; }
+        .glass-table th:nth-child(2), .glass-table td:nth-child(2) { width: 25%; }
+        .glass-table th:nth-child(3), .glass-table td:nth-child(3) { width: 10%; text-align: center; }
+        .glass-table th:nth-child(4), .glass-table td:nth-child(4) { width: 10%; text-align: center; }
+        .glass-table th:nth-child(5), .glass-table td:nth-child(5) { width: 25%; }
+        .glass-table th:nth-child(6), .glass-table td:nth-child(6) { width: 25%; text-align: center; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: capitalize;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .status-badge.pending {
+            background: rgba(255, 193, 7, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+        }
+
+        .status-badge.assigned {
+            background: rgba(23, 92, 221, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(23, 92, 221, 0.3);
+            color: var(--accent-color);
+        }
+
+        .status-badge.completed {
+            background: rgba(40, 167, 69, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
+        }
+
+        .status-badge.rejected {
+            background: rgba(220, 53, 69, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--accent-color);
+            margin: 3px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 92, 221, 0.4);
+        }
+
+        .action-link.view:hover {
+            background: #28a745;
+        }
+
+        .action-link i {
+            font-size: 1rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            padding: 10px;
+            word-break: break-word;
+        }
+
+        .info-card small {
+            color: rgba(60, 64, 73, 0.7);
+            font-size: 0.75rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .info-card strong {
+            color: var(--heading-color);
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .info-card i {
+            margin-right: 5px;
+        }
+
+        .glass-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--default-color);
+            font-size: 1rem;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .glass-message.success {
+            border-left: 4px solid #28a745;
+            color: #28a745;
+        }
+
+        .glass-message.error {
+            border-left: 4px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .glass-message.info {
+            border-left: 4px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DataTables custom styling */
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter,
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_paginate {
+            padding: 15px;
+            color: var(--default-color);
+        }
+
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 15px;
+            color: var(--default-color);
+            margin: 0 5px;
+        }
+
+        .dataTables_wrapper .dataTables_length select:focus,
+        .dataTables_wrapper .dataTables_filter input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(23, 92, 221, 0.25);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin: 0 3px;
+            color: var(--default-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color) !important;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: var(--accent-color);
+            color: var(--contrast-color) !important;
+            border-color: transparent;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--default-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn i {
+            margin-right: 5px;
+        }
+
+        /* Anchor link offset for hash navigation */
+        #mn:target,
+        #xy:target {
+            scroll-margin-top: 100px;
+        }
+
+        /* Serial number styling */
+        .serial-number {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Action container */
+        .action-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            background: rgba(23, 92, 221, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(23, 92, 221, 0.3);
+            border-radius: 50px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            margin: 2px;
+        }
+
+        .action-item:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-2px);
+        }
+
+        .action-item i {
+            margin-right: 3px;
+        }
+
+        /* Ensure consistent height for info cards */
+        .info-card {
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Date styling */
+        .date-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        /* Phone validation indicators */
+        .phone-valid {
+            color: #28a745;
+            font-size: 0.7rem;
+            margin-left: 3px;
+        }
+
+        .phone-invalid {
+            color: #dc3545;
+            font-size: 0.7rem;
+            margin-left: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass-panel {
+                padding: 25px 15px;
+            }
+
+            .glass-heading {
+                font-size: 2rem;
+            }
+
+            .glass-table-container {
+                padding: 15px;
+            }
+
+            .glass-table thead th {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+
+            .glass-table tbody td {
+                padding: 10px;
+            }
+
+            .action-link {
+                width: 32px;
+                height: 32px;
+            }
+
+            .filter-section {
+                justify-content: center;
+            }
+
+            .action-item {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .glass-table thead {
+                display: none;
+            }
+
+            .glass-table,
+            .glass-table tbody,
+            .glass-table tr,
+            .glass-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .glass-table tr {
+                margin-bottom: 20px;
+                border-radius: 15px;
+                padding: 15px;
+            }
+
+            .glass-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding: 10px !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .glass-table td:last-child {
+                border-bottom: none;
+            }
+
+            .glass-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--heading-color);
+                margin-right: 10px;
+                min-width: 100px;
+                font-size: 0.85rem;
+            }
+
+            .info-card {
+                width: 100%;
+                min-height: auto;
+            }
+
+            /* Fix for serial number in mobile view */
+            .glass-table td[data-label="#"] {
+                background: rgba(23, 92, 221, 0.1);
+                border-radius: 10px;
+                margin-bottom: 5px;
+                font-weight: 600;
+                justify-content: flex-start;
+            }
+
+            .glass-table td[data-label="#"]::before {
+                content: "#:";
+                font-weight: 600;
+                color: var(--heading-color);
+                margin-right: 10px;
+            }
+
+            .date-display {
+                justify-content: flex-end;
+            }
+
+            .action-container {
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            {% if messages %}
+                {% for i in messages %}
+                    <div class="glass-message
+                        {% if i.tags == 'success' %}success
+                        {% elif i.tags == 'error' %}error
+                        {% else %}info
+                        {% endif %}">
+                        <i class="bi
+                            {% if i.tags == 'success' %}bi-check-circle-fill
+                            {% elif i.tags == 'error' %}bi-exclamation-circle-fill
+                            {% else %}bi-info-circle-fill
+                            {% endif %}">
+                        </i>
+                        {{ i }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <h2 class="glass-heading">
+                <i class="bi bi-file-text-fill" style="margin-right: 10px;"></i>
+                Forensic Report Assignment
+            </h2>
+
+            <!-- Filter Section -->
+{#            <div class="filter-section">#}
+{#                <span class="filter-btn active" onclick="filterTable('all')">#}
+{#                    <i class="bi bi-list"></i> All#}
+{#                </span>#}
+{#                <span class="filter-btn" onclick="filterTable('pending')">#}
+{#                    <i class="bi bi-hourglass"></i> Pending#}
+{#                </span>#}
+{#                <span class="filter-btn" onclick="filterTable('assigned')">#}
+{#                    <i class="bi bi-check-circle"></i> Assigned#}
+{#                </span>#}
+{#                <span class="filter-btn" onclick="filterTable('completed')">#}
+{#                    <i class="bi bi-check2-all"></i> Completed#}
+{#                </span>#}
+{#            </div>#}
+
+            <div class="glass-table-container">
+                <table id="reportTable" class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Request (Police)</th>
+                            <th>Case Title</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Hospital</th>
+                            <th>Case Details</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td data-label="#" class="serial-number">{{ forloop.counter }}</td>
+                            <td data-label="Police Request">
+                                <div class="info-card">
+                                    <i class="bi bi-person-badge" style="color: var(--accent-color);"></i>
+                                    <strong>{{ i.REQUEST.POLICE.name }}</strong>
+                                    <small>
+                                        <i class="bi bi-telephone"></i> {{ i.REQUEST.POLICE.phone }}
+                                        {% if i.REQUEST.POLICE.phone %}
+                                            {% if i.REQUEST.POLICE.phone|length == 10 and i.REQUEST.POLICE.phone|slice:":1" >= '6' and i.REQUEST.POLICE.phone|slice:":1" <= '9' %}
+                                                <span class="phone-valid"><i class="bi bi-check-circle-fill"></i></span>
+                                            {% else %}
+                                                <span class="phone-invalid"><i class="bi bi-exclamation-circle-fill"></i></span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </td>
+
+
+                            <td>
+                                {{ i.REQUEST.EVIDENCE.CASE.case   }}
+
+                            </td>
+
+                            <td data-label="Date">
+                                <div class="date-display">
+                                    <i class="bi bi-calendar" style="color: var(--accent-color);"></i>
+                                    <span>{{ i.date|date:"d/m/Y" }}</span>
+                                </div>
+                            </td>
+                            <td data-label="Status">
+                                <span class="status-badge {{ i.status|lower }}">
+                                    <i class="bi
+                                        {% if i.status|lower == 'pending' %}bi-hourglass
+                                        {% elif i.status|lower == 'assigned' %}bi-check-circle
+                                        {% elif i.status|lower == 'completed' %}bi-check2-all
+                                        {% else %}bi-question-circle
+                                        {% endif %}">
+                                    </i>
+                                    {{ i.status }}
+                                </span>
+                            </td>
+
+
+                            <td data-label="Hospital">
+                                <div class="info-card">
+                                    <i class="bi bi-building" style="color: var(--accent-color);"></i>
+                                    <strong>{{ i.HOSPITAL.name }}</strong>
+                                    <small>
+                                        <i class="bi bi-telephone"></i> {{ i.HOSPITAL.phone }}
+                                        {% if i.HOSPITAL.phone %}
+                                            {% if i.HOSPITAL.phone|length == 10 and i.HOSPITAL.phone|slice:":1" >= '6' and i.HOSPITAL.phone|slice:":1" <= '9' %}
+                                                <span class="phone-valid"><i class="bi bi-check-circle-fill"></i></span>
+                                            {% else %}
+                                                <span class="phone-invalid"><i class="bi bi-exclamation-circle-fill"></i></span>
+                                            {% endif %}
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </td>
+
+
+
+                            <td>
+                                <b> {{ i.REQUEST.title     }}-</b>
+                                   {{ i.REQUEST.details    }}
+                            </td>
+
+
+                            <td data-label="Actions">
+                                <div class="action-container">
+                                   {% if i.status == 'assigned to lab' %}
+
+                                    <a href="/myapp/view_assigned_lab/{{ i.id }}#xy" class="action-item" title="View Assigned Lab">
+                                        <i class="bi bi-eye"></i> View Lab
+                                    </a>
+                                    {% else %}
+                                     <a href="/myapp/Assign_lab/{{ i.id }}#mn" class="action-item" title="Assign to Lab">
+                                        <i class="bi bi-flask"></i> Assign Lab
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 50px;">
+                                <i class="bi bi-folder2-open" style="font-size: 3rem; color: rgba(255,255,255,0.3);"></i>
+                                <h4 style="margin-top: 20px; color: rgba(255,255,255,0.5);">No forensic reports found</h4>
+                                <p>New reports will appear here when assigned.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+{#    <script>#}
+{#        $(document).ready(function () {#}
+{#            // Check if DataTable is already initialized#}
+{#            if ($.fn.DataTable.isDataTable('#reportTable')) {#}
+{#                $('#reportTable').DataTable().destroy();#}
+{#            }#}
+{##}
+{#            // Initialize DataTable with proper column indexing for 6 columns#}
+{#            var table = $('#reportTable').DataTable({#}
+{#                "pageLength": 10,#}
+{#                "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],#}
+{#                "language": {#}
+{#                    "search": "🔍 Search reports:",#}
+{#                    "lengthMenu": "Show _MENU_ entries",#}
+{#                    "info": "Showing _START_ to _END_ of _TOTAL_ reports",#}
+{#                    "infoEmpty": "Showing 0 to 0 of 0 reports",#}
+{#                    "infoFiltered": "(filtered from _MAX_ total entries)",#}
+{#                    "paginate": {#}
+{#                        "first": "«",#}
+{#                        "last": "»",#}
+{#                        "next": "›",#}
+{#                        "previous": "‹"#}
+{#                    },#}
+{#                    "emptyTable": "No forensic reports available",#}
+{#                    "zeroRecords": "No matching reports found"#}
+{#                },#}
+{#                "dom": '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>',#}
+{#                "order": [[2, 'desc']], // Sort by date column (index 2) descending#}
+{#                "columnDefs": [#}
+{#                    {#}
+{#                        "orderable": false,#}
+{#                        "targets": [5] // Disable sorting on actions column (index 5)#}
+{#                    },#}
+{#                    {#}
+{#                        "targets": [0], // Serial number column (index 0)#}
+{#                        "className": "serial-number",#}
+{#                        "width": "5%"#}
+{#                    },#}
+{#                    {#}
+{#                        "targets": [2, 3], // Date and Status columns#}
+{#                        "className": "text-center"#}
+{#                    },#}
+{#                    {#}
+{#                        "targets": [5], // Actions column#}
+{#                        "className": "text-center"#}
+{#                    }#}
+{#                ],#}
+{#                "initComplete": function() {#}
+{#                    // Add glass effect to DataTable elements#}
+{#                    $('.dataTables_filter input').addClass('glass-input');#}
+{#                    $('.dataTables_length select').addClass('glass-input');#}
+{##}
+{#                    // Highlight hash targets if present#}
+{#                    if(window.location.hash) {#}
+{#                        $(window.location.hash).css('background', 'rgba(23, 92, 221, 0.2)');#}
+{#                        setTimeout(function() {#}
+{#                            $(window.location.hash).css('background', 'transparent');#}
+{#                        }, 2000);#}
+{#                    }#}
+{##}
+{#                    // Adjust column widths after initialization#}
+{#                    this.api().columns.adjust();#}
+{#                },#}
+{#                "drawCallback": function() {#}
+{#                    // Reapply serial numbers after draw#}
+{#                    var api = this.api();#}
+{#                    var start = api.page.info().start;#}
+{#                    api.column(0).nodes().each(function(cell, i) {#}
+{#                        cell.innerHTML = start + i + 1;#}
+{#                    });#}
+{#                }#}
+{#            });#}
+{##}
+{#            // Auto-dismiss messages after 5 seconds#}
+{#            const messages = document.querySelectorAll('.glass-message');#}
+{#            messages.forEach(function(message) {#}
+{#                setTimeout(function() {#}
+{#                    message.style.transition = 'opacity 0.5s ease';#}
+{#                    message.style.opacity = '0';#}
+{#                    setTimeout(function() {#}
+{#                        message.remove();#}
+{#                    }, 500);#}
+{#                }, 5000);#}
+{#            });#}
+{##}
+{#            // Handle hash navigation highlighting#}
+{#            $(window).on('hashchange', function() {#}
+{#                if(window.location.hash) {#}
+{#                    $(window.location.hash).css('background', 'rgba(23, 92, 221, 0.2)');#}
+{#                    setTimeout(function() {#}
+{#                        $(window.location.hash).css('background', 'transparent');#}
+{#                    }, 2000);#}
+{#                }#}
+{#            });#}
+{##}
+{#            // Phone validation function#}
+{#            function validatePhone(phone) {#}
+{#                const re = /^[6-9]\d{9}$/;#}
+{#                return re.test(phone);#}
+{#            }#}
+{#        });#}
+{##}
+{#        // Filter function for status buttons#}
+{#        function filterTable(status) {#}
+{#            var table = $('#reportTable').DataTable();#}
+{##}
+{#            // Update active button#}
+{#            $('.filter-btn').removeClass('active');#}
+{#            event.target.classList.add('active');#}
+{##}
+{#            if(status === 'all') {#}
+{#                table.column(3).search('').draw(); // Status column is index 3#}
+{#            } else {#}
+{#                table.column(3).search('^' + status + '$', true, false).draw(); // Exact match#}
+{#            }#}
+{#        }#}
+{##}
+{#        // Smooth scroll for hash links#}
+{#        document.querySelectorAll('a[href^="#"]').forEach(anchor => {#}
+{#            anchor.addEventListener('click', function (e) {#}
+{#                e.preventDefault();#}
+{#                const target = document.querySelector(this.getAttribute('href'));#}
+{#                if(target) {#}
+{#                    target.scrollIntoView({#}
+{#                        behavior: 'smooth',#}
+{#                        block: 'start'#}
+{#                    });#}
+{#                }#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+</body>
+</html>
+{% endblock %}
+
+
+
+
+

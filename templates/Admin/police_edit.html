@@ -1,94 +1,568 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Registration Form</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{#{% extends 'Admin/adminindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4" id="a">Edit Police</h2>#}
+{#    <form action="/myapp/Police_edit_post/" method="POST" enctype="multipart/form-data">#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.name }}" id="name" name="name" required>#}
+{#          <input type="hidden" class="form-control" value="{{ data.id }}" name="id" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" class="form-control" id="email" value="{{ data.email }}" name="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone" value="{{ data.phone }}" name="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="place" class="col-sm-4 ">Place</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="place" value="{{ data.place }}" name="place" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="city" class="col-sm-4 ">District</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="district" value="{{ data.district }}" name="district" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="photo" class="col-sm-4 ">Upload Photo</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="file" class="form-control" id="photo" accept="image/*" name="photo" >#}
+{#            <img src="{{ data.photo.url }}" width="100px" height="100px">#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Edit Police</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{# {% block hero %}#}
+{##}
+{##}
+{#    <!-- Hero Section -->#}
+{#    <section id="hero" class="hero section dark-background">#}
+{##}
+{#      <img src="/static/Admin/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">#}
+{##}
+{#      <div class="container d-flex flex-column align-items-center">#}
+{#        <h2 data-aos="fade-up" data-aos-delay="100" align="center">Add police</h2>#}
+{#        <p data-aos="fade-up" data-aos-delay="200">From Crime Scene to Courtroom: Sealed with a Cryptographic Block.</p>#}
+{#        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">#}
+{#          <a href="#about" class="btn-get-started">Get Started</a>#}
+{#          <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#    </section>#}
+{#        {% endblock %}#}
+{##}
+{##}
+{##}
+{#  {% block title %}#}
+{##}
+{#  <title>Edit Police</title>#}
+{#  {% endblock %}#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
 
-</head>
-<body>
-  <div class="container">
-    <h2 class="mb-4">Edit Police</h2>
-    <form>
 
-      <div class="row mb-3">
-        <label for="name" class="col-sm-4 ">Full Name</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="name" required>
-        </div>
-      </div>
+{% extends 'Admin/adminindex.html' %}
 
-      <div class="row mb-3">
-        <label class="col-sm-4 ">Gender</label>
-        <div class="col-sm-8">
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="gender" id="male" required>
-            <label class="form-check-label" for="male">Male</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="gender" id="female" required>
-            <label class="form-check-label" for="female">Female</label>
-          </div>
-        </div>
-      </div>
+{% block title %}
+<title>Edit Police</title>
+{% endblock %}
 
-      <div class="row mb-3">
-        <label for="dob" class="col-sm-4 ">Date of Birth</label>
-        <div class="col-sm-8">
-          <input type="date" class="form-control" id="dob" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="email" class="col-sm-4 ">Email address</label>
-        <div class="col-sm-8">
-          <input type="email" class="form-control" id="email" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="phone" class="col-sm-4 ">Phone Number</label>
-        <div class="col-sm-8">
-          <input type="tel" pattern="[0-9]{10}" class="form-control" id="phone" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="place" class="col-sm-4 ">Place</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="place" required>
-        </div>
-      </div>
-
-      <div class="row mb-3">
-        <label for="city" class="col-sm-4 ">District</label>
-        <div class="col-sm-8">
-          <input type="text" class="form-control" id="city" required>
-        </div>
-      </div>
-
-
-
-
-
-      <div class="row mb-3">
-        <label for="photo" class="col-sm-4 ">Upload Photo</label>
-        <div class="col-sm-8">
-          <input type="file" class="form-control" id="photo" accept="image/*" required>
-        </div>
-      </div>
-
-
-
-
-
-      <div class="row mb-3">
-        <div class="offset-sm-4 col-sm-8">
-          <button type="submit" class="btn btn-primary">Edit Police</button>
-        </div>
-      </div>
-    </form>
+{% block hero %}
+<!-- Hero Section (overridden with police edit theme) -->
+<section id="hero" class="hero section dark-background">
+  <img src="/static/Admin/assets/img/admin.png" alt="" data-aos="fade-in">
+  <div class="container d-flex flex-column align-items-center">
+    <h2 data-aos="fade-up" data-aos-delay="100" align="center">👮‍♂️ Edit Police Record</h2>
+    <p data-aos="fade-up" data-aos-delay="200">Update officer details – chain of custody starts here</p>
+    <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+      <a href="#edit-police-form" class="btn-get-started">Update now</a>
+    </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</section>
+{% endblock %}
+
+{% block body %}
+<!-- custom glassmorphism + form validation (extends main.css) -->
+<style>
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+    padding: 2.2rem 2rem;
+    transition: all 0.2s ease;
+  }
+  .glass-panel:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .glass-panel h2 {
+    color: #1e2b37;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-left: 5px solid var(--accent-color, #ff4a17);
+    padding-left: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+  }
+  .glass-panel label {
+    font-weight: 600;
+    color: #1a2c3b;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+  }
+  .glass-panel .form-control {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 18px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+    font-weight: 500;
+    color: #11212e;
+    transition: all 0.2s;
+    padding-left: 1rem;
+  }
+  .glass-panel .form-control:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--accent-color, #ff4a17);
+    box-shadow: 0 0 0 0.25rem rgba(255, 74, 23, 0.25);
+    outline: none;
+  }
+  .glass-panel .btn-primary {
+    background: var(--accent-color, #ff4a17);
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 18px rgba(255, 74, 23, 0.3);
+    transition: 0.2s;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .glass-panel .btn-primary:hover {
+    background: #e63b08;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 74, 23, 0.4);
+  }
+  /* existing photo thumbnail */
+  .photo-thumb {
+    border-radius: 50px;
+    border: 3px solid rgba(255,255,255,0.5);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-left: 1rem;
+    max-height: 80px;
+    width: auto;
+  }
+  .invalid-feedback {
+    font-weight: 600;
+    color: #b02a1a;
+    background: rgba(255,255,240,0.7);
+    border-radius: 30px;
+    padding: 0.3rem 1rem;
+    margin-top: 0.3rem;
+    display: inline-block;
+    backdrop-filter: blur(3px);
+    width: 100%;
+  }
+  .was-validated .form-control:invalid, .form-control.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+  }
+  .was-validated .form-control:valid, .form-control.is-valid {
+    border-color: #28a745 !important;
+  }
+  /* file input polish */
+  .form-control[type="file"] {
+    padding: 0.4rem 0.75rem;
+  }
+  .toast-container { z-index: 9999; }
+  @media (max-width: 768px) {
+    .glass-panel { padding: 1.5rem 1rem; }
+  }
+</style>
+
+<!-- django messages already handled by parent template (toasts) – they appear automatically -->
+
+<!-- main edit form with glassmorphism -->
+<div class="container my-5" id="edit-police-form">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="glass-panel" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="mb-4"><i class="bi bi-pencil-square me-2" style="color: var(--accent-color);"></i> Edit Police Officer</h2>
+
+        <form method="post" action="/myapp/Police_edit_post/" enctype="multipart/form-data" id="policeEditForm" name="policeEditForm" novalidate>
+          {% csrf_token %}
+
+          <!-- hidden ID field -->
+          <input type="hidden" name="id" value="{{ data.id }}">
+
+          <!-- full name -->
+          <div class="row mb-4 align-items-center">
+            <label for="name" class="col-sm-4 col-form-label fw-semibold">👤 Full name</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="name" name="name" value="{{ data.name }}" placeholder="e.g., Alex Cooper" required>
+              <div class="invalid-feedback">Please enter the officer's name.</div>
+            </div>
+          </div>
+
+          <!-- email with validation -->
+          <div class="row mb-4 align-items-center">
+            <label for="email" class="col-sm-4 col-form-label fw-semibold">📧 Email address</label>
+            <div class="col-sm-8">
+              <input type="email" class="form-control" id="email" name="email" value="{{ data.email }}" placeholder="officer@police.gov" required
+                     pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+              <div class="invalid-feedback" id="emailError">Enter a valid email address (e.g., name@domain.com).</div>
+            </div>
+          </div>
+
+          <!-- phone (10 digits) -->
+          <div class="row mb-4 align-items-center">
+            <label for="phone" class="col-sm-4 col-form-label fw-semibold">📞 Phone number</label>
+            <div class="col-sm-8">
+              <input type="tel" class="form-control" id="phone" name="phone" value="{{ data.phone }}" placeholder="10 digit mobile" required
+                     pattern="[0-9]{10}" maxlength="10" inputmode="numeric">
+              <div class="invalid-feedback" id="phoneError">Phone must be exactly 10 digits (0-9).</div>
+            </div>
+          </div>
+
+          <!-- place -->
+          <div class="row mb-4 align-items-center">
+            <label for="place" class="col-sm-4 col-form-label fw-semibold">📍 Place / locality</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="place" name="place" value="{{ data.place }}" placeholder="e.g., Police HQ, Sector 5" required>
+              <div class="invalid-feedback">Place is required.</div>
+            </div>
+          </div>
+
+          <!-- district -->
+          <div class="row mb-4 align-items-center">
+            <label for="district" class="col-sm-4 col-form-label fw-semibold">🗺️ District</label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" id="district" name="district" value="{{ data.district }}" placeholder="e.g., Central Delhi" required>
+              <div class="invalid-feedback">District is required.</div>
+            </div>
+          </div>
+
+          <!-- photo upload + existing photo preview -->
+          <div class="row mb-4 align-items-center">
+            <label for="photo" class="col-sm-4 col-form-label fw-semibold">📸 Update Photo</label>
+            <div class="col-sm-8">
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <input type="file" class="form-control w-auto flex-grow-1" id="photo" name="photo" accept="image/*">
+                {% if data.photo %}
+                  <img src="{{ data.photo.url }}" alt="Current photo" class="photo-thumb" width="80" height="80" style="object-fit: cover; border-radius: 40px;">
+                {% endif %}
+              </div>
+              <div class="invalid-feedback" id="photoFeedback">Please select a valid image file (optional, but if provided must be image).</div>
+              <small class="text-muted ms-2">Leave empty to keep current photo</small>
+            </div>
+          </div>
+
+          <!-- submit row -->
+          <div class="row mt-5">
+            <div class="offset-sm-4 col-sm-8 d-grid">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn"><i class="bi bi-check-circle me-2"></i>Update Police</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- client‑side validation script (robust, prevents invalid submission) -->
+<script>
+  (function() {
+    'use strict';
+
+    // Helper validation functions
+    function validateEmail(email) {
+      const re = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+      return re.test(email.trim());
+    }
+
+    function validatePhone(phone) {
+      const re = /^[0-9]{10}$/;
+      return re.test(phone.trim());
+    }
+
+    function validateTextField(input) {
+      if (input.value.trim() === '') {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        return false;
+      } else {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+        return true;
+      }
+    }
+
+    function validateFileField(fileInput) {
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        if (!file.type.startsWith('image/')) {
+          fileInput.classList.add('is-invalid');
+          fileInput.classList.remove('is-valid');
+          document.getElementById('photoFeedback').textContent = 'Selected file must be an image.';
+          return false;
+        } else {
+          fileInput.classList.remove('is-invalid');
+          fileInput.classList.add('is-valid');
+          return true;
+        }
+      }
+      // No file is fine (keep existing)
+      fileInput.classList.remove('is-invalid');
+      fileInput.classList.remove('is-valid');
+      return true;
+    }
+
+    const form = document.getElementById('policeEditForm');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const fileInput = document.getElementById('photo');
+    const nameInput = document.getElementById('name');
+    const placeInput = document.getElementById('place');
+    const districtInput = document.getElementById('district');
+
+    // Real-time validation functions
+    window.validateEmailField = function() {
+      const value = emailInput.value.trim();
+      if (value === '') {
+        emailInput.classList.add('is-invalid');
+        emailInput.classList.remove('is-valid');
+        document.getElementById('emailError').textContent = 'Email address is required.';
+        return false;
+      } else if (!validateEmail(value)) {
+        emailInput.classList.add('is-invalid');
+        emailInput.classList.remove('is-valid');
+        document.getElementById('emailError').textContent = 'Enter a valid email address (e.g., name@domain.com).';
+        return false;
+      } else {
+        emailInput.classList.remove('is-invalid');
+        emailInput.classList.add('is-valid');
+        return true;
+      }
+    };
+
+    window.validatePhoneField = function() {
+      const value = phoneInput.value.trim();
+      if (value === '') {
+        phoneInput.classList.add('is-invalid');
+        phoneInput.classList.remove('is-valid');
+        document.getElementById('phoneError').textContent = 'Phone number is required.';
+        return false;
+      } else if (!validatePhone(value)) {
+        phoneInput.classList.add('is-invalid');
+        phoneInput.classList.remove('is-valid');
+        document.getElementById('phoneError').textContent = 'Phone must be exactly 10 digits (0-9).';
+        return false;
+      } else {
+        // Store cleaned digits
+        phoneInput.value = value.replace(/\D/g, '');
+        phoneInput.classList.remove('is-invalid');
+        phoneInput.classList.add('is-valid');
+        return true;
+      }
+    };
+
+    // Add real-time validation listeners
+    emailInput.addEventListener('input', validateEmailField);
+    emailInput.addEventListener('blur', validateEmailField);
+
+    phoneInput.addEventListener('input', validatePhoneField);
+    phoneInput.addEventListener('blur', validatePhoneField);
+
+    fileInput.addEventListener('change', function() {
+      validateFileField(fileInput);
+    });
+
+    nameInput.addEventListener('input', function() {
+      validateTextField(this);
+    });
+    nameInput.addEventListener('blur', function() {
+      validateTextField(this);
+    });
+
+    placeInput.addEventListener('input', function() {
+      validateTextField(this);
+    });
+    placeInput.addEventListener('blur', function() {
+      validateTextField(this);
+    });
+
+    districtInput.addEventListener('input', function() {
+      validateTextField(this);
+    });
+    districtInput.addEventListener('blur', function() {
+      validateTextField(this);
+    });
+
+    // Restrict phone to digits and limit length
+    phoneInput.addEventListener('keypress', function(e) {
+      const char = String.fromCharCode(e.charCode);
+      if (!/[0-9]/.test(char)) {
+        e.preventDefault();
+      }
+    });
+
+    phoneInput.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const pasted = (e.clipboardData || window.clipboardData).getData('text');
+      const digits = pasted.replace(/\D/g, '').slice(0, 10);
+      this.value = digits;
+      validatePhoneField();
+    });
+
+    // Initial validation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      validateEmailField();
+      validatePhoneField();
+      validateTextField(nameInput);
+      validateTextField(placeInput);
+      validateTextField(districtInput);
+      validateFileField(fileInput);
+    });
+
+    // Override form submission
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();  // Always prevent default
+      event.stopPropagation();
+
+      let isValid = true;
+
+      // Validate all fields
+      if (!validateEmailField()) isValid = false;
+      if (!validatePhoneField()) isValid = false;
+      if (!validateTextField(nameInput)) isValid = false;
+      if (!validateTextField(placeInput)) isValid = false;
+      if (!validateTextField(districtInput)) isValid = false;
+      if (!validateFileField(fileInput)) isValid = false;
+
+      form.classList.add('was-validated');
+
+      if (isValid) {
+        // If everything valid, manually submit the form
+        // Create a new form element to avoid recursion
+        const submitForm = document.createElement('form');
+        submitForm.method = 'post';
+        submitForm.action = '/myapp/Police_edit_post/';
+        submitForm.enctype = 'multipart/form-data';
+
+        // Copy all form data
+        const formData = new FormData(form);
+        for (let pair of formData.entries()) {
+          if (pair[0] === 'photo' && pair[1] instanceof File && pair[1].size === 0) {
+            // Skip empty file input
+            continue;
+          }
+
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = pair[0];
+
+          if (pair[1] instanceof File) {
+            // For file uploads, we need to use the original form
+            // This is handled by the browser automatically with FormData
+            // So we'll just use the original form submission
+            form.submit();
+            return;
+          } else {
+            input.value = pair[1];
+            submitForm.appendChild(input);
+          }
+        }
+
+        // Add CSRF token
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = 'csrfmiddlewaretoken';
+        csrfInput.value = csrfToken;
+        submitForm.appendChild(csrfInput);
+
+        // Check if we have any file to upload
+        const hasFile = Array.from(formData.entries()).some(pair =>
+          pair[0] === 'photo' && pair[1] instanceof File && pair[1].size > 0
+        );
+
+        if (hasFile) {
+          // If there's a file, use the original form submission
+          form.submit();
+        } else {
+          // Otherwise use our constructed form
+          document.body.appendChild(submitForm);
+          submitForm.submit();
+        }
+      }
+    }, false);
+
+    // Prevent invalid submission on enter key
+    form.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        return false;
+      }
+    });
+  })();
+</script>
+
+<!-- ensure that messages toasts from base template still appear (they do) -->
+{% endblock %}
