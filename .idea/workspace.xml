@@ -5,98 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cf7e6698-4409-481a-965f-4b809ed4f2cc" name="Default" comment="intial commit">
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/templates/Hospital/forensic_report_assigned.html" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/myapp/migrations/0001_initial.py" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/about-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/about.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-1.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-2.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-3.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-4.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-5.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/clients/client-6.png" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/hero-bg.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/app-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/app-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/app-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/books-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/books-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/books-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/branding-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/branding-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/branding-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/product-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/product-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/portfolio/product-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/services-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/services-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/services-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/services.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/team/team-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/team/team-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/team/team-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/testimonials/testimonials-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/testimonials/testimonials-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/testimonials/testimonials-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/testimonials/testimonials-4.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/testimonials/testimonials-5.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/working-1.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/working-2.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/working-3.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Admin/assets/img/working-4.jpg" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/cardiology-1.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/cardiology-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/cardiology-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/consultation-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/dermatology-1.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/dermatology-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/emergency-1.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/emergency-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/facilities-6.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/facilities-9.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/laboratory-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/maternal-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/neurology-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/neurology-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/neurology-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/oncology-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/orthopedics-1.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/orthopedics-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/pediatrics-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/pediatrics-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-1.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-10.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-11.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-14.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-4.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-5.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-6.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-7.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/staff-8.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/surgery-2.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/static/Hospital/assets/img/health/vaccination-3.webp" afterPath="" />
-      <change type="DELETED" beforePath="$PROJECT_DIR$/templates/Admin/index.html" afterPath="" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/Blockchain.iml" afterPath="$PROJECT_DIR$/.idea/Blockchain.iml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/misc.xml" afterPath="$PROJECT_DIR$/.idea/misc.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/Blockchain/urls.py" afterPath="$PROJECT_DIR$/Blockchain/urls.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/myapp/models.py" afterPath="$PROJECT_DIR$/myapp/models.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/myapp/urls.py" afterPath="$PROJECT_DIR$/myapp/urls.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/myapp/views.py" afterPath="$PROJECT_DIR$/myapp/views.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/static/Hospital/assets/css/main.css" afterPath="$PROJECT_DIR$/static/Hospital/assets/css/main.css" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/static/Lab/assets/css/main.css" afterPath="$PROJECT_DIR$/static/Lab/assets/css/main.css" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/hospital_add.html" afterPath="$PROJECT_DIR$/templates/Admin/hospital_add.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/hospital_edit.html" afterPath="$PROJECT_DIR$/templates/Admin/hospital_edit.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/hospital_view.html" afterPath="$PROJECT_DIR$/templates/Admin/hospital_view.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/police_add.html" afterPath="$PROJECT_DIR$/templates/Admin/police_add.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/police_edit.html" afterPath="$PROJECT_DIR$/templates/Admin/police_edit.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Admin/police_view.html" afterPath="$PROJECT_DIR$/templates/Admin/police_view.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Doctor/index.html" afterPath="$PROJECT_DIR$/templates/Doctor/index.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Hospital/index.html" afterPath="$PROJECT_DIR$/templates/Hospital/index.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/Lab/index.html" afterPath="$PROJECT_DIR$/templates/Lab/index.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/templates/index.html" afterPath="$PROJECT_DIR$/templates/index.html" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -148,8 +57,8 @@
           <file leaf-file-name="forensic_report_assigned.html" pinned="false" current-in-tab="true">
             <entry file="file://$PROJECT_DIR$/templates/Hospital/forensic_report_assigned.html">
               <provider selected="true" editor-type-id="text-editor">
-                <state relative-caret-position="-672">
-                  <caret line="828" column="53" lean-forward="false" selection-start-line="828" selection-start-column="53" selection-end-line="828" selection-end-column="53" />
+                <state relative-caret-position="518">
+                  <caret line="1028" column="7" lean-forward="true" selection-start-line="1028" selection-start-column="7" selection-end-line="1028" selection-end-column="7" />
                   <folding />
                 </state>
               </provider>
@@ -817,6 +726,14 @@
       <option name="presentableId" value="Default" />
       <updated>1767848276355</updated>
     </task>
+    <task id="LOCAL-00001" summary="intial commit">
+      <created>1777378275538</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1777378275538</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TodoView">
@@ -834,13 +751,13 @@
     <layout>
       <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.19548872" sideWeight="0.49344262" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32975295" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
-      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4646799" sideWeight="0.5081081" order="7" side_tool="true" content_ui="tabs" />
+      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.46391752" sideWeight="0.5081081" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Database" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32875144" sideWeight="0.5" order="10" side_tool="false" content_ui="tabs" />
       <window_info id="Python Console" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="8" side_tool="false" content_ui="tabs" />
       <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.23367697" sideWeight="0.4918919" order="2" side_tool="false" content_ui="tabs" />
       <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.24919441" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
-      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.27605957" sideWeight="0.4945946" order="9" side_tool="false" content_ui="tabs" />
+      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.27605957" sideWeight="0.4945946" order="9" side_tool="false" content_ui="tabs" />
       <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.12864865" sideWeight="0.5065574" order="2" side_tool="true" content_ui="tabs" />
       <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
       <window_info id="Data View" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
@@ -879,6 +796,10 @@
   </component>
   <component name="VcsContentAnnotationSettings">
     <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="intial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="intial commit" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -934,6 +855,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="182">
           <caret line="118" column="0" lean-forward="false" selection-start-line="118" selection-start-column="0" selection-end-line="118" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -941,6 +863,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="261">
           <caret line="104" column="0" lean-forward="false" selection-start-line="104" selection-start-column="0" selection-end-line="104" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -948,6 +871,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="130">
           <caret line="107" column="0" lean-forward="false" selection-start-line="107" selection-start-column="0" selection-end-line="107" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -955,6 +879,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="105">
           <caret line="109" column="0" lean-forward="false" selection-start-line="109" selection-start-column="0" selection-end-line="109" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -962,6 +887,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="234">
           <caret line="123" column="0" lean-forward="false" selection-start-line="123" selection-start-column="0" selection-end-line="123" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -969,6 +895,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="273">
           <caret line="117" column="0" lean-forward="false" selection-start-line="117" selection-start-column="0" selection-end-line="117" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -976,6 +903,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="390">
           <caret line="113" column="0" lean-forward="false" selection-start-line="113" selection-start-column="0" selection-end-line="113" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -983,6 +911,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="235">
           <caret line="285" column="0" lean-forward="true" selection-start-line="285" selection-start-column="0" selection-end-line="285" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -990,6 +919,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="52">
           <caret line="99" column="0" lean-forward="false" selection-start-line="99" selection-start-column="0" selection-end-line="99" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1004,6 +934,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="416">
           <caret line="118" column="14" lean-forward="true" selection-start-line="118" selection-start-column="14" selection-end-line="118" selection-end-column="14" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1018,6 +949,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="357">
           <caret line="1334" column="49" lean-forward="true" selection-start-line="1334" selection-start-column="49" selection-end-line="1334" selection-end-column="49" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1068,6 +1000,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="4347">
           <caret line="207" column="88" lean-forward="false" selection-start-line="207" selection-start-column="88" selection-end-line="207" selection-end-column="88" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1075,6 +1008,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="26040">
           <caret line="1240" column="11" lean-forward="false" selection-start-line="1240" selection-start-column="0" selection-end-line="1286" selection-end-column="0" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1111,6 +1045,12 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="54">
           <caret line="403" column="20" lean-forward="true" selection-start-line="403" selection-start-column="20" selection-end-line="403" selection-end-column="20" />
+          <folding>
+            <marker date="1774855658871" expanded="false" signature="17434:17468" ph="..." />
+            <marker date="1774855658871" expanded="false" signature="17806:17828" ph="..." />
+            <marker date="1774855658871" expanded="false" signature="17915:17927" ph="..." />
+            <marker date="1774855658871" expanded="false" signature="17994:18009" ph="..." />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -1130,6 +1070,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="7266">
           <caret line="346" column="33" lean-forward="false" selection-start-line="346" selection-start-column="33" selection-end-line="346" selection-end-column="33" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -1227,8 +1168,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/templates/Hospital/forensic_report_assigned.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-672">
-          <caret line="828" column="53" lean-forward="false" selection-start-line="828" selection-start-column="53" selection-end-line="828" selection-end-column="53" />
+        <state relative-caret-position="518">
+          <caret line="1028" column="7" lean-forward="true" selection-start-line="1028" selection-start-column="7" selection-end-line="1028" selection-end-column="7" />
           <folding />
         </state>
       </provider>
