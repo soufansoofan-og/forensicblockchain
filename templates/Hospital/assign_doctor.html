@@ -1,0 +1,607 @@
+{#{% extends 'Hospital/index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Assign Doctor</title>#}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{##}
+{# <form method="POST" action="/myapp/Verify_report_doctor/" id="ym">#}
+{#    {% csrf_token %}#}
+{##}
+{#    <label>Assign Doctor for Case: {{ request.REQUEST.EVIDENCE.CASE.case }}</label>#}
+{##}
+{#    <select name="doctor" required class="form-control">#}
+{#        <option value="">-- Select Doctor --</option>#}
+{#        {% for Doctor in data %}#}
+{#            <option value="{{ Doctor.id }}">#}
+{#                {{ Doctor.name }}#}
+{#            </option>#}
+{#        {% endfor %}#}
+{#    </select>#}
+{##}
+{# <input type="hidden" value="{{ report_id }}" name="report">#}
+{##}
+{#    <br>#}
+{##}
+{#    <button type="submit" class="btn btn-success">#}
+{#        Assign#}
+{#    </button>#}
+{#</form>#}
+{##}
+{##}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{##}
+{#{ {% block hero %}#}
+{#    <!-- Hero Section with forensic focus & glass elements -->#}
+{#    <section id="hero" class="hero section">#}
+{#      <div class="container" data-aos="fade-up" data-aos-delay="100">#}
+{#        <div class="row align-items-center">#}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-content">#}
+{#              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">#}
+{#                <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>#}
+{#              </div>#}
+{##}
+{#              <h1 data-aos="fade-right" data-aos-delay="300">#}
+{#                Navigating <span class="highlight"> Complexity with Clarity </span> and Care#}
+{#              </h1>#}
+{##}
+{#              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">#}
+{#                Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.#}
+{#              </p>#}
+{##}
+{#              <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>#}
+{#              </div>#}
+{##}
+{#              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">#}
+{#                <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">Book Medico‑legal Consult</a>#}
+{#              </div>#}
+{##}
+{#              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">#}
+{#                <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>#}
+{#                <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{##}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">#}
+{#              <div class="main-image glass-panel"> <!-- added glass panel -->#}
+{#                <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">#}
+{#                <div class="floating-card appointment-card glass-card">#}
+{#                  <div class="card-icon"><i class="bi bi-calendar-check"></i></div>#}
+{#                  <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>#}
+{#                </div>#}
+{#                <div class="floating-card rating-card glass-card">#}
+{#                  <div class="card-content">#}
+{#                    <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>#}
+{#                    <h6>4.9/5</h6><small>586 reviews</small>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#              <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section><!-- /Hero -->#}
+{#    {% endblock %}#}
+
+
+
+
+
+
+{% extends 'Hospital/index.html' %}
+
+{% block hero %}
+<!-- Hero Section with forensic focus & glass elements -->
+<section id="hero" class="hero section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+            <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>
+            <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>
+            <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>
+          </div>
+
+          <h1 data-aos="fade-right" data-aos-delay="300">
+            Navigating <span class="highlight"> Complexity with Clarity </span> and Care
+          </h1>
+
+          <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+            Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.
+          </p>
+
+          <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>
+          </div>
+
+          <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+            <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">View doctors</a>
+          </div>
+
+          <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+            <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+          <div class="main-image glass-panel">
+            <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">
+            <div class="floating-card appointment-card glass-card">
+              <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+              <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>
+            </div>
+            <div class="floating-card rating-card glass-card">
+              <div class="card-content">
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <h6>4.9/5</h6><small>586 reviews</small>
+              </div>
+            </div>
+          </div>
+          <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- /Hero -->
+{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Doctor</title>
+    <style>
+        /* Glass morphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-form {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .glass-heading {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .glass-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .glass-label {
+            color: var(--heading-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .glass-select {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 15px 20px;
+            color: var(--default-color);
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23175cdd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 16px;
+        }
+
+        .glass-select:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .glass-select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(23, 92, 221, 0.25);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-select option {
+            background: var(--surface-color);
+            color: var(--default-color);
+            padding: 12px;
+        }
+
+        .glass-btn {
+            background: rgba(23, 92, 221, 0.25);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 15px 40px;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .glass-btn:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-btn:active {
+            transform: translateY(0);
+        }
+
+        .glass-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--default-color);
+            font-size: 1rem;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .glass-message.success {
+            border-left: 4px solid #28a745;
+            color: #28a745;
+        }
+
+        .glass-message.error {
+            border-left: 4px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .glass-message.info {
+            border-left: 4px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .case-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--heading-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .case-info i {
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .glass-form {
+                padding: 30px 20px;
+                margin: 20px 15px;
+            }
+
+            .glass-heading {
+                font-size: 2rem;
+            }
+
+            .glass-select {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+
+            .glass-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .glass-form {
+                padding: 25px 15px;
+            }
+
+            .glass-heading {
+                font-size: 1.75rem;
+            }
+
+            .glass-label {
+                font-size: 1rem;
+            }
+
+            .glass-select {
+                padding: 10px 12px;
+            }
+
+            .glass-message {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .case-info {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading state for button */
+        .glass-btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .glass-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid var(--contrast-color);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Custom scrollbar for select dropdown */
+        .glass-select::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .glass-select::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .glass-select::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .glass-select::-webkit-scrollbar-thumb:hover {
+            background: color-mix(in srgb, var(--accent-color), black 10%);
+        }
+
+        /* Doctor count badge */
+        .doctor-count {
+            display: inline-block;
+            background: rgba(23, 92, 221, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            padding: 5px 15px;
+            margin-left: 10px;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-form">
+            {% if messages %}
+                {% for i in messages %}
+                    <div class="glass-message
+                        {% if i.tags == 'success' %}success
+                        {% elif i.tags == 'error' %}error
+                        {% else %}info
+                        {% endif %}">
+                        <i class="bi
+                            {% if i.tags == 'success' %}bi-check-circle-fill
+                            {% elif i.tags == 'error' %}bi-exclamation-circle-fill
+                            {% else %}bi-info-circle-fill
+                            {% endif %}">
+                        </i>
+                        {{ i }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <h2 class="glass-heading">
+                <i class="bi bi-person-badge" style="margin-right: 10px;"></i>
+                Assign Doctor
+            </h2>
+
+            {% if request.GET.case %}
+            <div class="case-info">
+                <i class="bi bi-folder2-open"></i>
+                Assigning Doctor for Case: <strong>{{ request.GET.case }}</strong>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/myapp/Assign_doctor_post/" id="ym" onsubmit="return validateForm()">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="doctorSelect" class="glass-label">
+                        <i class="bi bi-person-plus" style="margin-right: 8px;"></i>
+                        Select Doctor
+                        {% if data %}
+                            <span class="doctor-count">{{ data|length }} available</span>
+                        {% endif %}
+                    </label>
+
+                    <select name="doctor" id="doctorSelect" required class="glass-select">
+                        <option value="" disabled selected>-- Choose a Doctor --</option>
+                        {% for Doctor in data %}
+                            <option value="{{ Doctor.id }}">
+                                {{ Doctor.name }}
+                                {% if Doctor.specialization %} - {{ Doctor.specialization }}{% endif %}
+                            </option>
+                        {% empty %}
+                            <option value="" disabled>No doctors available</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <input type="hidden" value="{{ report_id }}" name="report">
+
+                <div class="form-group">
+                    <button type="submit" class="glass-btn" id="submitBtn">
+                        <i class="bi bi-check2-circle" style="margin-right: 8px;"></i>
+                        Assign Doctor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form validation
+        function validateForm() {
+            const select = document.getElementById('doctorSelect');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!select.value) {
+                alert('Please select a doctor to assign.');
+                return false;
+            }
+
+            // Add loading state to button
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            return true;
+        }
+
+        // Auto-dismiss messages after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.glass-message');
+            messages.forEach(function(message) {
+                setTimeout(function() {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500);
+                }, 5000);
+            });
+        });
+
+        // Highlight selected option
+        const select = document.getElementById('doctorSelect');
+        if (select) {
+            select.addEventListener('change', function() {
+                this.style.color = 'var(--default-color)';
+            });
+        }
+
+        // Prevent double submission
+        const form = document.getElementById('ym');
+        if (form) {
+            form.addEventListener('submit', function() {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+            });
+        }
+    </script>
+</body>
+</html>
+{% endblock %}

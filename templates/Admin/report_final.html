@@ -1,0 +1,414 @@
+{#{% extends 'Admin/adminindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Final Report</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4" id="a">Report</h2>#}
+{#    <table id="report" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Assign Lab</th>#}
+{#          <th>Hospital Details</th>#}
+{#          <th>Date</th>#}
+{#          <th>Status</th>#}
+{#          <th>Title</th>#}
+{#          <th>Details</th>#}
+{#          <th>Report</th>#}
+{##}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#       {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>#}
+{#              {{i.ASSIGN_LAB.LAB.name}}<br><br>#}
+{#              {{i.ASSIGN_LAB.LAB.phone}}#}
+{#          </td>#}
+{#            <td>#}
+{#              {{i.ASSIGN_LAB.ASSIGN.HOSPITAL.name}}<br><br>#}
+{#              {{i.ASSIGN_LAB.ASSIGN.HOSPITAL.phone}}#}
+{#          </td>#}
+{#          <td>{{ i.date }}</td>#}
+{#          <td>{{ i.status }}</td>#}
+{#          <td>{{ i.title }}</td>#}
+{#          <td>{{ i.details}}</td>#}
+{#          <td>#}
+{#              <a href="/media/{{ i.report}}">View</a>#}
+{#          </td>#}
+{#          <td>#}
+{#              <a href="">Approve</a>#}
+{#              <a href="">Reject</a>#}
+{#          </td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{# {% block hero %}#}
+{##}
+{##}
+{#    <!-- Hero Section -->#}
+{#    <section id="hero" class="hero section dark-background">#}
+{##}
+{#      <img src="/static/Admin/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">#}
+{##}
+{#      <div class="container d-flex flex-column align-items-center">#}
+{#        <h2 data-aos="fade-up" data-aos-delay="100" align="center"> police</h2>#}
+{#        <p data-aos="fade-up" data-aos-delay="200">From Crime Scene to Courtroom: Sealed with a Cryptographic Block.</p>#}
+{#        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">#}
+{#          <a href="#about" class="btn-get-started">Get Started</a>#}
+{#          <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#    </section>#}
+{#        {% endblock %}#}
+{##}
+{##}
+{##}
+{#  {% block title %}#}
+{##}
+{#  <title>Report</title>#}
+{#  {% endblock %}#}
+
+
+
+
+{% extends 'Admin/adminindex.html' %}
+
+{% block title %}
+<title>Final Report</title>
+<!-- DataTables CSS (additional) -->
+<link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block hero %}
+<!-- Hero Section (overridden with report theme) -->
+<section id="hero" class="hero section dark-background">
+  <img src="/static/Admin/assets/img/admin.png" alt="" data-aos="fade-in">
+  <div class="container d-flex flex-column align-items-center">
+    <h2 data-aos="fade-up" data-aos-delay="100" align="center">📋 Final Reports</h2>
+    <p data-aos="fade-up" data-aos-delay="200">Complete forensic analysis results – integrity verified by blockchain</p>
+    <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<!-- custom glassmorphism + table styling (extends main.css) -->
+<style>
+  .glass-panel-table {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+    padding: 1.5rem 1.2rem;
+    transition: all 0.2s ease;
+  }
+  .glass-panel-table:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .glass-panel-table h2 {
+    color: #1e2b37;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-left: 5px solid var(--accent-color, #ff4a17);
+    padding-left: 1.2rem;
+    margin-bottom: 1.8rem;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+  }
+  /* table styling over glass */
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #11212e;
+    margin-bottom: 0;
+  }
+  .table thead {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    border-radius: 20px 20px 0 0;
+  }
+  .table thead th {
+    color: #1a2c3b;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--accent-color, #ff4a17);
+    padding: 1rem 0.5rem;
+    white-space: nowrap;
+  }
+  .table tbody tr {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(2px);
+    transition: 0.2s;
+  }
+  .table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(4px);
+  }
+  .table td, .table th {
+    padding: 0.9rem 0.5rem;
+    vertical-align: middle;
+    border: none;
+    color: #11212e;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  /* lab and hospital details styling */
+  .entity-details {
+    line-height: 1.6;
+  }
+  .entity-name {
+    font-weight: 700;
+    color: #1a2c3b;
+  }
+  .entity-phone {
+    font-size: 0.85rem;
+    color: #4a5c6b;
+    display: block;
+    margin-top: 0.25rem;
+  }
+  /* report link styling */
+  .table td a {
+    color: var(--accent-color, #ff4a17);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.5);
+    transition: 0.2s;
+    display: inline-block;
+    font-size: 0.85rem;
+    border: none;
+    cursor: pointer;
+  }
+  .table td a:hover {
+    background: var(--accent-color, #ff4a17);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(255,74,23,0.3);
+  }
+  /* status badge styling */
+  .status-badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(4px);
+  }
+  .status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #856404;
+    border: 1px solid #ffc107;
+  }
+  .status-completed {
+    background: rgba(40, 167, 69, 0.2);
+    color: #155724;
+    border: 1px solid #28a745;
+  }
+  .status-processing {
+    background: rgba(0, 123, 255, 0.2);
+    color: #004085;
+    border: 1px solid #007bff;
+  }
+  /* datatable search & pagination glass */
+  .dataTables_wrapper .dataTables_length,
+  .dataTables_wrapper .dataTables_filter,
+  .dataTables_wrapper .dataTables_info,
+  .dataTables_wrapper .dataTables_paginate {
+    color: #11212e !important;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .dataTables_wrapper .dataTables_filter input {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 40px !important;
+    padding: 0.4rem 1rem;
+    color: #11212e;
+    margin-left: 0.5rem;
+  }
+  .dataTables_wrapper .dataTables_filter input:focus {
+    border-color: var(--accent-color, #ff4a17);
+    box-shadow: 0 0 0 0.25rem rgba(255,74,23,0.25);
+    outline: none;
+  }
+  .dataTables_wrapper .dataTables_length select {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 30px;
+    padding: 0.3rem 1.5rem 0.3rem 1rem;
+    color: #11212e;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    border-radius: 30px !important;
+    margin: 0 0.2rem;
+    padding: 0.4rem 0.9rem !important;
+    color: #11212e !important;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--accent-color, #ff4a17) !important;
+    color: white !important;
+    border: none !important;
+  }
+  .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: rgba(255,255,255,0.6) !important;
+  }
+  /* messages toast from base are preserved */
+  .toast-container { z-index: 9999; }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    .glass-panel-table { padding: 1rem 0.5rem; }
+    .table td a { display: inline-block; margin: 0.2rem 0; }
+    .table thead th { font-size: 0.7rem; }
+    .table td { font-size: 0.8rem; }
+    .entity-phone { font-size: 0.75rem; }
+  }
+</style>
+
+<!-- django messages already handled by base template (toasts) – they appear automatically -->
+
+<div class="container my-5" id="a">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <div class="glass-panel-table" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="mb-4"><i class="bi bi-file-earmark-text me-2" style="color: var(--accent-color);"></i> Final Reports</h2>
+
+        <div class="table-responsive">
+          <table id="reportTable" class="table table-striped table-bordered" style="width:100%">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Lab Details</th>
+                <th>Hospital Details</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Title</th>
+                <th>Details</th>
+                <th>Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for i in data %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                  <div class="entity-details">
+                    <span class="entity-name">{{ i.ASSIGN_LAB.LAB.name }}</span>
+                    <span class="entity-phone"><i class="bi bi-telephone me-1"></i>{{ i.ASSIGN_LAB.LAB.phone }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="entity-details">
+                    <span class="entity-name">{{ i.ASSIGN_LAB.ASSIGN.HOSPITAL.name }}</span>
+                    <span class="entity-phone"><i class="bi bi-telephone me-1"></i>{{ i.ASSIGN_LAB.ASSIGN.HOSPITAL.phone }}</span>
+                  </div>
+                </td>
+                <td>{{ i.date }}</td>
+                <td>
+                  {% if i.status == 'Completed' %}
+                  <span class="status-badge status-completed">{{ i.status }}</span>
+                  {% elif i.status == 'Pending' %}
+                  <span class="status-badge status-pending">{{ i.status }}</span>
+                  {% elif i.status == 'Processing' %}
+                  <span class="status-badge status-processing">{{ i.status }}</span>
+                  {% else %}
+                  <span class="status-badge">{{ i.status }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.details }}</td>
+                <td>
+                  {% if i.report %}
+                  <a href="/media/{{ i.report }}" target="_blank" class="btn-view-report">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>View
+                  </a>
+                  {% else %}
+                  <span class="text-muted">No report</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $('#reportTable').DataTable({
+      pageLength: 10,
+      lengthMenu: [5, 10, 25, 50],
+      language: {
+        search: "🔍 Search reports:",
+        lengthMenu: "Show _MENU_ entries",
+        info: "Showing _START_ to _END_ of _TOTAL_ reports",
+        paginate: {
+          first: "«",
+          last: "»",
+          next: "›",
+          previous: "‹"
+        }
+      },
+      columnDefs: [
+        { orderable: false, targets: [7] } // Disable sorting on report column
+      ],
+      // Adjust column widths for better display
+      autoWidth: true,
+      scrollX: true
+    });
+  });
+</script>
+{% endblock %}

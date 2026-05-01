@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  {% block title %}
+
+  <title>Admin Panel </title>
+  {% endblock %}
+  <meta name="description" content="Admin panel for Blockchain-based Forensic Evidence Management System">
+  <meta name="keywords" content="blockchain, forensics, evidence, chain of custody, admin">
+
+  <!-- Favicons -->
+  <link href="/static/Admin/assets/img/favicon.png" rel="icon">
+  <link href="/static/Admin/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/Admin/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/Admin/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/Admin/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/Admin/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/Admin/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/Admin/assets/css/main.css" rel="stylesheet">
+
+</head>
+
+<body class="index-page">
+{#<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">#}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    {% for i in messages %}
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="2000">
+        <div class="toast-header">
+            <strong class="me-auto">Notification</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            {{ i }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    // Initialize all toasts
+    document.addEventListener('DOMContentLoaded', function() {
+        var toastElements = document.querySelectorAll('.toast');
+        toastElements.forEach(function(toastEl) {
+            var toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        });
+    });
+</script>
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/myapp/Admin_home/" class="logo d-flex align-items-center me-auto">
+        <!-- <img src="/static/Admin/assets/img/logo.png" alt=""> -->
+        <h1 class="sitename">Admin Panel</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/myapp/Admin_home/" class="active">Home</a></li>
+          <li class="dropdown"><a href="#"><span>Police</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/myapp/Police_add/#a">Add Police</a></li>
+              <li><a href="/myapp/Police_view/#a">View Police</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown"><a href="#"><span>Hospital</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/myapp/Hospital_add/#a">Add Hospital</a></li>
+              <li><a href="/myapp/Hospital_view/#a">View Hospital</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>View</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="/myapp/Doctor_view/#a">Doctor</a></li>
+              <li><a href="/myapp/Lab_view/#a">Lab</a></li>
+              <li><a href="/myapp/Forensic_request_/#a">Forensic Request</a></li>
+            </ul>
+          </li>
+         <li><a href="/myapp/Final_report/#a">Report</a></li>
+        </ul>
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="cta-btn" href="/myapp/Signouts/">Sign out</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+  {% block hero %}
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="/static/Admin/assets/img/admin.png" alt="" data-aos="fade-in">
+
+      <div class="container d-flex flex-column align-items-center">
+        <h2 data-aos="fade-up" data-aos-delay="100" align="center">IMMUTABLE. TRANSPARENT. TRUSTED.</h2>
+        <p data-aos="fade-up" data-aos-delay="200">Securing the Chain of Custody for Digital Forensic Evidence with Blockchain</p>
+        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+{#          <a href="#about" class="btn-get-started">Get Started</a>#}
+        </div>
+      </div>
+
+    </section>
+        {% endblock %}
+
+      {% block body %}
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <div class="container">
+
+        <div class="row gy-4">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <h3>Blockchain-Based Forensic Evidence Management</h3>
+            <img src="/static/Admin/assets/img/blockchain.png" class="img-fluid rounded-4 mb-4" alt="">
+            <p>In an era of rising cybercrime, the integrity of digital evidence is paramount. Traditional methods of managing the chain of custody are often vulnerable to tampering and unauthorized access, which can compromise an entire investigation. Blockchain technology offers a paradigm shift, replacing centralized, intermediary-dependent systems with a decentralized, transparent, and immutable ledger.</p>
+            <p>Our platform leverages blockchain's core tenets—decentralization, cryptographic hashing, and a distributed consensus mechanism—to create an unbreakable record of evidence handling. Every interaction, from collection to analysis and presentation in court, is permanently and transparently logged, ensuring trust, accountability, and the admissibility of evidence.</p>
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="250">
+            <div class="content ps-0 ps-lg-5">
+              <p class="fst-italic">
+                 By removing intermediaries and establishing a single source of truth, we solve the complex challenge of maintaining a verifiable and tamper-proof provenance for digital evidence throughout its lifecycle.
+              </p>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> <span><strong>Decentralization & Trust:</strong> Replaces intermediary databases with a distributed ledger, ensuring no single point of failure and fostering trust among all stakeholders (Police, Labs, Courts).</span></li>
+                <li><i class="bi bi-check-circle-fill"></i> <span><strong>Data Immutability & Integrity:</strong> Uses cryptographic methods to link blocks of transactions, making it impossible to alter or delete historical records of evidence access and transfer, thus preserving the integrity of the information.</span></li>
+                <li><i class="bi bi-check-circle-fill"></i> <span><strong>Transparent Chain of Custody:</strong> Every step in the evidence handling process is recorded on the ledger, providing a clear, auditable, and accountable history that enhances the reliability of investigations and minimizes the risk of fraud.</span></li>
+              </ul>
+              <p>
+                This system transforms the traditional forensic workflow, ensuring that from the moment evidence is collected to its final presentation, its history is verifiable and its integrity is beyond question. This not only streamlines investigations but also fortifies the pursuit of justice in our digital world.
+              </p>
+
+              <div class="position-relative mt-4">
+                <img src="/static/Admin/assets/img/forensic.png" class="img-fluid rounded-4" alt="">
+                <a href="https://www.youtube.com/watch?v=0aXMQoyvyKQ" class="glightbox pulsating-play-btn"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section light-background">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100">
+              <i class="bi bi-shield-lock color-blue flex-shrink-0"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="1500" data-purecounter-duration="1" class="purecounter"></span>
+                <p>Evidence Records</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100">
+              <i class="bi bi-building color-orange flex-shrink-0"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1" class="purecounter"></span>
+                <p>Partner Agencies</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100">
+              <i class="bi bi-journal-check color-green flex-shrink-0"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="98" data-purecounter-duration="1" class="purecounter"></span>
+                <p>Cases Secured</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100">
+              <i class="bi bi-person-badge color-pink flex-shrink-0"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
+                <p>Active Investigators</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Administration</h2>
+        <p>Core Management Modules<br></p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+
+          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+            <div class="service-item">
+              <div class="img">
+                <img src="/static/Admin/assets/img/police.png" class="img-fluid" alt="">
+              </div>
+              <div class="details position-relative">
+                <div class="icon">
+                  <i class="bi bi-shield-shaded"></i>
+                </div>
+                <a href="/myapp/Police_add/#a" class="stretched-link">
+                  <h3>Police Management</h3>
+                </a>
+                <p>Onboard and manage police stations, the primary entities responsible for evidence collection and case initiation within the secure blockchain network.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+            <div class="service-item">
+              <div class="img">
+                <img src="/static/Admin/assets/img/hospital.png" class="img-fluid" alt="">
+              </div>
+              <div class="details position-relative">
+                <div class="icon">
+                  <i class="bi bi-hospital"></i>
+                </div>
+                <a href="/myapp/Hospital_add/#a" class="stretched-link">
+                  <h3>Hospital Administration</h3>
+                </a>
+                <p>Register and oversee hospitals, which act as crucial points for collecting medical forensic evidence, ensuring their secure integration into the chain of custody.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+            <div class="service-item">
+              <div class="img">
+                <img src="/static/Admin/assets/img/lab.png" class="img-fluid" alt="">
+              </div>
+              <div class="details position-relative">
+                <div class="icon">
+                  <i class="bi bi-clipboard-data"></i>
+                </div>
+                <a href="/myapp/Forensic_request_/#a" class="stretched-link">
+                  <h3>Forensic Oversight</h3>
+                </a>
+                <p>Monitor forensic lab requests and manage doctor/lab profiles, providing a centralized view of all entities interacting with the evidence lifecycle.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Services Section -->
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients section light-background">
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="row gy-4">
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Cyber-Core.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Cyber-Forensic.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Data-Hawk.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Digital-Eye.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Forensic-Flow.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+          <div class="col-xl-2 col-md-3 col-6 client-logo">
+            <img src="/static/Admin/assets/img/clients/Neuro-Shield.png" class="img-fluid" alt="">
+          </div><!-- End Client Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Clients Section -->
+
+    <!-- Features Section -->
+    <section id="features" class="features section">
+
+      <div class="container">
+
+        <ul class="nav nav-tabs row  d-flex" data-aos="fade-up" data-aos-delay="100">
+          <li class="nav-item col-3">
+            <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
+              <i class="bi bi-link-45deg"></i>
+              <h4 class="d-none d-lg-block">Immutable Ledger</h4>
+            </a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-2">
+              <i class="bi bi-diagram-3"></i>
+              <h4 class="d-none d-lg-block">Decentralized Trust</h4>
+            </a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
+              <i class="bi bi-file-lock2"></i>
+              <h4 class="d-none d-lg-block">Cryptographic Security</h4>
+            </a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-4">
+              <i class="bi bi-eye"></i>
+              <h4 class="d-none d-lg-block">Transparent Provenance</h4>
+            </a>
+          </li>
+        </ul><!-- End Tab Nav -->
+
+        <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
+
+          <div class="tab-pane fade active show" id="features-tab-1">
+            <div class="row">
+              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0">
+                <h3>Data Immutability for Unshakeable Evidence</h3>
+                <p class="fst-italic">
+                  Once a transaction related to evidence is recorded on the blockchain, it can never be altered or deleted. This is the cornerstone of trust in forensic investigations.
+                </p>
+                <ul>
+                  <li><i class="bi bi-check2-all"></i> <span>Each block is cryptographically linked to the previous one, creating a permanent, tamper-proof history.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Prevents any retrospective manipulation of the chain of custody, ensuring the evidence's integrity from collection to court.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Provides a definitive, auditable record that all parties can trust, eliminating disputes over evidence handling.</span></li>
+                </ul>
+                <p>
+                  This immutability guarantees that the digital evidence presented in court is exactly what was originally collected, with a complete and unalterable record of everyone who accessed it.
+                </p>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 text-center">
+                <img src="/static/Admin/assets/img/Data%20Immutability.png" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div><!-- End Tab Content Item -->
+
+          <div class="tab-pane fade" id="features-tab-2">
+            <div class="row">
+              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0">
+                <h3>A Decentralized Network of Trust</h3>
+                <p>
+                  By distributing the ledger across multiple nodes (Police, Labs, Courts), we eliminate the single point of failure and control inherent in traditional centralized databases.
+                </p>
+                <p class="fst-italic">
+                  This decentralization means no single entity has the power to manipulate the entire evidence record, fostering a new level of collaborative trust.
+                </p>
+                <ul>
+                  <li><i class="bi bi-check2-all"></i> <span>Replaces central authority with a consensus mechanism, where all stakeholders agree on the validity of new records.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Minimizes transaction costs and fraud by removing intermediary databases and manual oversight bottlenecks.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Creates a peer-to-peer network of verified entities, all working from the same, trusted source of information.</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 text-center">
+                <img src="/static/Admin/assets/img/Decentralize.png" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div><!-- End Tab Content Item -->
+
+          <div class="tab-pane fade" id="features-tab-3">
+            <div class="row">
+              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0">
+                <h3>Unbreakable Cryptographic Foundations</h3>
+                <p>
+                  Every piece of evidence and every transaction is secured using advanced cryptographic methods, ensuring that only authorized parties can interact with the system.
+                </p>
+                <ul>
+                  <li><i class="bi bi-check2-all"></i> <span>Digital signatures and cryptographic hashes verify the identity of each participant (e.g., a police officer logging evidence).</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>The systematic cryptographic linking of blocks makes the entire history of evidence handling verifiable and unforgeable.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Ensures the confidentiality and integrity of sensitive case information as it moves through the investigation pipeline.</span></li>
+                </ul>
+                <p class="fst-italic">
+                  This robust security layer is what builds absolute confidence in the digital evidence's authenticity and the accountability of the handling process.
+                </p>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 text-center">
+                <img src="/static/Admin/assets/img/Unbreak.png" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div><!-- End Tab Content Item -->
+
+          <div class="tab-pane fade" id="features-tab-4">
+            <div class="row">
+              <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0">
+                <h3>A Verifiable Chain of Custody from Start to Finish</h3>
+                <p>
+                  Provenance is critical in forensic science. Our system provides a complete, time-stamped, and transparent journey for every piece of evidence.
+                </p>
+                <p class="fst-italic">
+                  From the moment of collection at a crime scene or hospital to its analysis in a lab, every access and transfer is permanently logged.
+                </p>
+                <ul>
+                  <li><i class="bi bi-check2-all"></i> <span>Provides a clear, auditable trail that proves the origin (proof of origin) and handling (proof of link) of all evidence.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Enhances accountability by recording the identity and timestamp of every entity that handles the evidence.</span></li>
+                  <li><i class="bi bi-check2-all"></i> <span>Builds the reliability and auditability required for evidence to be admissible and convincing in judicial proceedings.</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6 order-1 order-lg-2 text-center">
+                <img src="/static/Admin/assets/img/Verify.png" alt="" class="img-fluid">
+              </div>
+            </div>
+          </div><!-- End Tab Content Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Features Section -->
+
+    <!-- Services 2 Section -->
+    <section id="services-2" class="services-2 section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Capabilities</h2>
+        <p>SYSTEM ADMINISTRATION FEATURES</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-person-badge icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="/myapp/Police_view/#a" class="stretched-link">Police Station Management</a></h4>
+                <p class="description">Register new police stations, manage their profiles, and oversee their role as the primary evidence collection point within the blockchain network.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-hospital icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="/myapp/Hospital_view/#a" class="stretched-link">Hospital & Lab Integration</a></h4>
+                <p class="description">Add and manage hospital and laboratory profiles, ensuring all medical and forensic analysis partners are securely onboarded to the platform.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-person-workspace icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="/myapp/Doctor_view/#a" class="stretched-link">Doctor & Analyst Oversight</a></h4>
+                <p class="description">View and manage the profiles of doctors and lab analysts who interact with evidence, maintaining an updated directory of authorized personnel.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-file-earmark-text icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="/myapp/Forensic_request_/#a" class="stretched-link">Forensic Request Tracking</a></h4>
+                <p class="description">Monitor and manage all incoming forensic analysis requests, ensuring timely processing and maintaining a clear record of the evidence's progress.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-pie-chart icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="/myapp/Final_report/#a" class="stretched-link">Comprehensive Reporting</a></h4>
+                <p class="description">Generate detailed reports on system activity, case progress, and entity performance, providing valuable insights for oversight and audit.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+          <div class="col-md-6" data-aos="fade-up" data-aos-delay="600">
+            <div class="service-item d-flex position-relative h-100">
+              <i class="bi bi-shield-check icon flex-shrink-0"></i>
+              <div>
+                <h4 class="title"><a href="#" class="stretched-link">Integrity Verification</a></h4>
+                <p class="description">Leverage the blockchain's underlying technology to verify the cryptographic hash of any evidence, instantly confirming its integrity against the immutable ledger.</p>
+              </div>
+            </div>
+          </div><!-- End Service Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Services 2 Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section dark-background">
+
+      <img src="/static/Admin/assets/img/Testmony.png" class="testimonials-bg" alt="">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="/static/Admin/assets/img/testimonials/Investigator.png" class="testimonial-img" alt="">
+                <h3>Saul Goodman</h3>
+                <h4>Lead Investigator</h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>The transparency this system provides is a game-changer. We can now present an unassailable digital record of every step our team took with the evidence, which has been incredibly powerful in court.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="/static/Admin/assets/img/testimonials/Lab%20Director.png" class="testimonial-img" alt="">
+                <h3>Sara Wilsson</h3>
+                <h4>Forensic Lab Director</h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Knowing that the chain of custody is secured by an immutable blockchain gives us immense confidence in our analysis. We can focus on the science, knowing the evidence's integrity is beyond question.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="/static/Admin/assets/img/testimonials/Prosecutor.png" class="testimonial-img" alt="">
+                <h3>Jena Karlis</h3>
+                <h4>Prosecuting Attorney</h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>Presenting digital evidence used to be a challenge, always open to challenges about its authenticity. This blockchain solution provides the irrefutable proof of integrity we need to secure convictions.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <img src="/static/Admin/assets/img/testimonials/IT.png" class="testimonial-img" alt="">
+                <h3>Matt Brandon</h3>
+                <h4>IT Security Analyst</h4>
+                <div class="stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>The cryptographic underpinnings are sound. From a security perspective, this platform eliminates the risks of tampering and unauthorized access that plague traditional evidence management systems.</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Portfolio Section (Consider replacing with a "Cases" or "Evidence" section later) -->
+    <section id="portfolio" class="portfolio section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Recent Cases</h2>
+        <p>EVIDENCE INTEGRITY IN ACTION</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter=".filter-app">Cybercrime</li>
+            <li data-filter=".filter-product">Physical</li>
+            <li data-filter=".filter-branding">Digital</li>
+          </ul><!-- End Portfolio Filters -->
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="/static/Admin/assets/img/portfolio/Data%20Breach.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Case #23-101</h4>
+                  <p>Data Breach Investigation</p>
+                  <a href="/static/Admin/assets/img/portfolio/app-1.jpg" title="Case #23-101" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="/static/Admin/assets/img/portfolio/Physical%20Evidence.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Case #24-005</h4>
+                  <p>Physical Evidence Log</p>
+                  <a href="/static/Admin/assets/img/portfolio/product-1.jpg" title="Case #24-005" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <div class="portfolio-content h-100">
+                <img src="/static/Admin/assets/img/portfolio/Digital.png" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                  <h4>Case #24-012</h4>
+                  <p>Digital Forensics Audit</p>
+                  <a href="/static/Admin/assets/img/portfolio/branding-1.jpg" title="Case #24-012" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div><!-- End Portfolio Item -->
+
+            </div><!-- End Portfolio Container -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Section -->
+
+  </main>
+        {% endblock %}
+
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="" class="logo d-flex align-items-center">
+            <span class="sitename">Forensic Blockchain</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Blockchain Research Lab</p>
+            <p>Indian Institute of Technology, Delhi</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+91 11 2345 6789</span></p>
+            <p><strong>Email:</strong> <span>info@fbs.iitd.ac.in</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="/myapp/Admin_home/">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#about">About System</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#services">Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of Service</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Admin Services</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="/myapp/Police_add/#a">Add Police</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="/myapp/Hospital_add/#a">Add Hospital</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="/myapp/Doctor_view/#a">Manage Doctors</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="/myapp/Forensic_request_/#a">Forensic Requests</a></li>
+          </ul>
+        </div>
+
+{#        <div class="col-lg-4 col-md-12 footer-newsletter">#}
+{#          <h4>Project Newsletter</h4>#}
+{#          <p>Subscribe for updates on our blockchain forensics research and system enhancements.</p>#}
+{#          <form action="forms/newsletter.php" method="post" class="php-email-form">#}
+{#            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>#}
+{#            <div class="loading">Loading</div>#}
+{#            <div class="error-message"></div>#}
+{#            <div class="sent-message">Your subscription request has been sent. Thank you!</div>#}
+{#          </form>#}
+{#        </div>#}
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Forensic Blockchain System</strong> <span>All Rights Reserved</span></p>
+{#      <div class="credits">#}
+{#        <!-- All the links in the footer should remain intact. -->#}
+{#        <!-- You can delete the links only if you've purchased the pro version. -->#}
+{#        <!-- Licensing information: https://bootstrapmade.com/license/ -->#}
+{#        Designed by <a href="">C0D3C</a> Distributed by <a href="">P34KYBL!ND3R#}
+{#      </a>#}
+{#      </div>#}
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/Admin/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/Admin/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/Admin/assets/vendor/aos/aos.js"></script>
+  <script src="/static/Admin/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/Admin/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/Admin/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/static/Admin/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/Admin/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/Admin/assets/js/main.js"></script>
+
+</body>
+
+</html>

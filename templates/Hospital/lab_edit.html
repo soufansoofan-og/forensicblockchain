@@ -1,0 +1,868 @@
+{#{% extends 'Hospital/adminindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4" id="b">Edit Lab</h2>#}
+{#    <form action="/myapp/Lab_edit_post/{{ data.id }}" method="POST">#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Full Name</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.name }}" id="name"name="name"  required>#}
+{#          <input type="hidden" class="form-control" value="{{ data.id }}" name="id" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" class="form-control" value="{{ data.email }}" id="email" name="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" value="{{ data.phone }}" id="phone" name="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="pincode" class="col-sm-4 ">Pincode</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.pin }}" id="pincode" name="pincode" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#    <div class="row mb-3">#}
+{#        <label for="licenseno" class="col-sm-4 ">Licenseno</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.licenseno }}" id="licenseno" name="licenseno" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Edit lab</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{# {% block hero %}#}
+{#    <!-- Hero Section with forensic focus & glass elements -->#}
+{#    <section id="hero" class="hero section">#}
+{#      <div class="container" data-aos="fade-up" data-aos-delay="100">#}
+{#        <div class="row align-items-center">#}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-content">#}
+{#              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">#}
+{#                <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>#}
+{#              </div>#}
+{##}
+{#              <h1 data-aos="fade-right" data-aos-delay="300">#}
+{#                Navigating <span class="highlight"> Complexity with Clarity </span> and Care#}
+{#              </h1>#}
+{##}
+{#              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">#}
+{#                Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.#}
+{#              </p>#}
+{##}
+{#              <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>#}
+{#              </div>#}
+{##}
+{#              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">#}
+{#                <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">Book Medico‑legal Consult</a>#}
+{#              </div>#}
+{##}
+{#              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">#}
+{#                <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>#}
+{#                <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{##}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">#}
+{#              <div class="main-image glass-panel"> <!-- added glass panel -->#}
+{#                <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">#}
+{#                <div class="floating-card appointment-card glass-card">#}
+{#                  <div class="card-icon"><i class="bi bi-calendar-check"></i></div>#}
+{#                  <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>#}
+{#                </div>#}
+{#                <div class="floating-card rating-card glass-card">#}
+{#                  <div class="card-content">#}
+{#                    <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>#}
+{#                    <h6>4.9/5</h6><small>586 reviews</small>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#              <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section><!-- /Hero -->#}
+{#    {% endblock %}#}
+{##}
+
+
+
+
+
+
+
+
+
+
+
+
+{% extends 'Hospital/index.html' %}
+
+{% block hero %}
+<!-- Hero Section with forensic focus & glass elements -->
+<section id="hero" class="hero section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+            <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>
+            <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>
+            <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>
+          </div>
+
+          <h1 data-aos="fade-right" data-aos-delay="300">
+            Navigating <span class="highlight"> Complexity with Clarity </span> and Care
+          </h1>
+
+          <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+            Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.
+          </p>
+
+          <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>
+          </div>
+
+          <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+            <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">Book Medico‑legal Consult</a>
+          </div>
+
+          <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+            <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+          <div class="main-image glass-panel">
+            <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">
+            <div class="floating-card appointment-card glass-card">
+              <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+              <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>
+            </div>
+            <div class="floating-card rating-card glass-card">
+              <div class="card-content">
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <h6>4.9/5</h6><small>586 reviews</small>
+              </div>
+            </div>
+          </div>
+          <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- /Hero -->
+{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Lab - Update Information</title>
+    <!-- Bootstrap CSS -->
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Glass morphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            margin: 30px auto;
+            max-width: 700px;
+        }
+
+        .glass-heading {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .glass-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .glass-label {
+            color: var(--heading-color);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 12px 18px;
+            color: var(--default-color);
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(23, 92, 221, 0.25);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-input.is-invalid {
+            border-color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .glass-input.is-valid {
+            border-color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .glass-btn {
+            background: rgba(23, 92, 221, 0.25);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 14px 40px;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .glass-btn:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-btn:active {
+            transform: translateY(0);
+        }
+
+        .glass-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .glass-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--default-color);
+            font-size: 1rem;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .glass-message.success {
+            border-left: 4px solid #28a745;
+            color: #28a745;
+        }
+
+        .glass-message.error {
+            border-left: 4px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .glass-message.info {
+            border-left: 4px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .valid-feedback {
+            color: #28a745;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .form-text {
+            color: rgba(60, 64, 73, 0.6);
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .input-icon .glass-input {
+            padding-left: 45px;
+        }
+
+        /* License number format hint */
+        .license-hint {
+            font-size: 0.8rem;
+            color: rgba(60, 64, 73, 0.5);
+            margin-top: 3px;
+        }
+
+        /* Current info display */
+        .current-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+        }
+
+        .current-info i {
+            margin-right: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass-panel {
+                padding: 30px 20px;
+                margin: 20px 15px;
+            }
+
+            .glass-heading {
+                font-size: 2rem;
+            }
+
+            .glass-label {
+                font-size: 0.95rem;
+            }
+
+            .glass-input {
+                padding: 10px 15px;
+                font-size: 0.95rem;
+            }
+
+            .glass-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .glass-panel {
+                padding: 25px 15px;
+            }
+
+            .glass-heading {
+                font-size: 1.75rem;
+            }
+
+            .glass-label {
+                font-size: 0.9rem;
+            }
+
+            .glass-input {
+                padding: 10px 12px;
+            }
+        }
+
+        /* Loading state */
+        .glass-btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .glass-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid var(--contrast-color);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            {% if messages %}
+                {% for i in messages %}
+                    <div class="glass-message
+                        {% if i.tags == 'success' %}success
+                        {% elif i.tags == 'error' %}error
+                        {% else %}info
+                        {% endif %}">
+                        <i class="bi
+                            {% if i.tags == 'success' %}bi-check-circle-fill
+                            {% elif i.tags == 'error' %}bi-exclamation-circle-fill
+                            {% else %}bi-info-circle-fill
+                            {% endif %}">
+                        </i>
+                        {{ i }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <h2 class="glass-heading">
+                <i class="bi bi-pencil-square" style="margin-right: 10px;"></i>
+                Edit Lab Information
+            </h2>
+
+            <form action="/myapp/Lab_edit_post/{{ data.id }}" method="POST" id="labForm" onsubmit="return validateForm()">
+                {% csrf_token %}
+
+                <!-- Full Name -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="glass-label">
+                            <i class="bi bi-building-fill" style="margin-right: 5px;"></i>
+                            Lab Name <span style="color: #dc3545;">*</span>
+                        </label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-icon">
+                            <i class="bi bi-building"></i>
+                            <input type="text" class="glass-input" id="name" name="name"
+                                   value="{{ data.name }}" placeholder="Enter lab/facility name" required
+                                   onkeyup="validateName(this)" onblur="validateName(this)">
+                        </div>
+                        <div class="invalid-feedback" id="nameError"></div>
+                        <div class="current-info">
+                            <i class="bi bi-info-circle"></i> Current: <strong>{{ data.name }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="glass-label">
+                            <i class="bi bi-envelope-fill" style="margin-right: 5px;"></i>
+                            Email Address <span style="color: #dc3545;">*</span>
+                        </label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-icon">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" class="glass-input" id="email" name="email"
+                                   value="{{ data.email }}" placeholder="lab@example.com" required
+                                   onkeyup="validateEmail(this)" onblur="validateEmail(this)">
+                        </div>
+                        <div class="invalid-feedback" id="emailError"></div>
+                        <div class="current-info">
+                            <i class="bi bi-info-circle"></i> Current: <strong>{{ data.email }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="glass-label">
+                            <i class="bi bi-telephone-fill" style="margin-right: 5px;"></i>
+                            Phone Number <span style="color: #dc3545;">*</span>
+                        </label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-icon">
+                            <i class="bi bi-telephone"></i>
+                            <input type="tel" class="glass-input" id="phone" name="phone"
+                                   value="{{ data.phone }}" placeholder="10-digit mobile number" required
+                                   onkeyup="validatePhone(this)" onblur="validatePhone(this)"
+                                   maxlength="10">
+                        </div>
+                        <div class="invalid-feedback" id="phoneError"></div>
+                        <small class="form-text">Enter 10-digit mobile number without country code</small>
+                        <div class="current-info">
+                            <i class="bi bi-info-circle"></i> Current: <strong>{{ data.phone }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pincode -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="glass-label">
+                            <i class="bi bi-pin-map-fill" style="margin-right: 5px;"></i>
+                            Pincode <span style="color: #dc3545;">*</span>
+                        </label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-icon">
+                            <i class="bi bi-pin-map"></i>
+                            <input type="text" class="glass-input" id="pincode" name="pincode"
+                                   value="{{ data.pin }}" placeholder="6-digit pincode" required
+                                   onkeyup="validatePincode(this)" onblur="validatePincode(this)"
+                                   maxlength="6">
+                        </div>
+                        <div class="invalid-feedback" id="pincodeError"></div>
+                        <small class="form-text">Enter 6-digit postal code</small>
+                        <div class="current-info">
+                            <i class="bi bi-info-circle"></i> Current: <strong>{{ data.pin }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- License Number -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label class="glass-label">
+                            <i class="bi bi-card-text" style="margin-right: 5px;"></i>
+                            License Number <span style="color: #dc3545;">*</span>
+                        </label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-icon">
+                            <i class="bi bi-card-text"></i>
+                            <input type="text" class="glass-input" id="licenseno" name="licenseno"
+                                   value="{{ data.licenseno }}" placeholder="Lab license number" required
+                                   onkeyup="validateLicense(this)" onblur="validateLicense(this)">
+                        </div>
+                        <div class="invalid-feedback" id="licenseError"></div>
+                        <small class="form-text">Enter valid lab license number (alphanumeric, 5-20 characters)</small>
+                        <div class="current-info">
+                            <i class="bi bi-info-circle"></i> Current: <strong>{{ data.licenseno }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+{#                <!-- Note about password -->#}
+{#                <div class="row mb-4">#}
+{#                    <div class="col-md-4">#}
+{#                        <label class="glass-label">#}
+{#                            <i class="bi bi-lock-fill" style="margin-right: 5px;"></i>#}
+{#                            Password#}
+{#                        </label>#}
+{#                    </div>#}
+{#                    <div class="col-md-8">#}
+{#                        <div class="glass-input" style="background: rgba(255,255,255,0.1); opacity: 0.7;">#}
+{#                            <i class="bi bi-lock" style="margin-right: 10px;"></i>#}
+{#                            ******** (Password cannot be edited here)#}
+{#                        </div>#}
+{#                        <small class="form-text">Password changes require separate security process</small>#}
+{#                    </div>#}
+{#                </div>#}
+
+                <!-- Submit Button -->
+                <div class="row">
+                    <div class="col-md-8 offset-md-4">
+                        <button type="submit" class="glass-btn" id="submitBtn">
+                            <i class="bi bi-check2-circle" style="margin-right: 8px;"></i>
+                            Update Lab Information
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Validation functions
+        function validateName(input) {
+            const errorDiv = document.getElementById('nameError');
+
+            if (!input.value.trim()) {
+                errorDiv.textContent = 'Lab name is required';
+                input.classList.add('is-invalid');
+                return false;
+            } else if (input.value.trim().length < 2) {
+                errorDiv.textContent = 'Lab name must be at least 2 characters';
+                input.classList.add('is-invalid');
+                return false;
+            } else {
+                errorDiv.textContent = '';
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                return true;
+            }
+        }
+
+        function validateEmail(input) {
+            const errorDiv = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!input.value.trim()) {
+                errorDiv.textContent = 'Email is required';
+                input.classList.add('is-invalid');
+                return false;
+            } else if (!emailRegex.test(input.value.trim())) {
+                errorDiv.textContent = 'Please enter a valid email address';
+                input.classList.add('is-invalid');
+                return false;
+            } else {
+                errorDiv.textContent = '';
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                return true;
+            }
+        }
+
+        function validatePhone(input) {
+            const errorDiv = document.getElementById('phoneError');
+            const phoneRegex = /^[6-9]\d{9}$/; // Indian mobile numbers starting with 6-9
+
+            // Remove any non-digit characters
+            let originalValue = input.value;
+            input.value = input.value.replace(/\D/g, '');
+
+            // If the value was changed, update it
+            if (originalValue !== input.value) {
+                // Trigger change event if needed
+            }
+
+            if (!input.value) {
+                errorDiv.textContent = 'Phone number is required';
+                input.classList.add('is-invalid');
+                return false;
+            } else if (!phoneRegex.test(input.value)) {
+                errorDiv.textContent = 'Please enter a valid 10-digit Indian mobile number';
+                input.classList.add('is-invalid');
+                return false;
+            } else {
+                errorDiv.textContent = '';
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                return true;
+            }
+        }
+
+        function validatePincode(input) {
+            const errorDiv = document.getElementById('pincodeError');
+            const pincodeRegex = /^[1-9][0-9]{5}$/; // Indian pincode format (6 digits, first digit not zero)
+
+            // Remove any non-digit characters
+            let originalValue = input.value;
+            input.value = input.value.replace(/\D/g, '');
+
+            if (!input.value) {
+                errorDiv.textContent = 'Pincode is required';
+                input.classList.add('is-invalid');
+                return false;
+            } else if (!pincodeRegex.test(input.value)) {
+                errorDiv.textContent = 'Please enter a valid 6-digit pincode';
+                input.classList.add('is-invalid');
+                return false;
+            } else {
+                errorDiv.textContent = '';
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                return true;
+            }
+        }
+
+        function validateLicense(input) {
+            const errorDiv = document.getElementById('licenseError');
+            const licenseRegex = /^[A-Za-z0-9\-]{5,20}$/; // Alphanumeric, hyphens allowed, 5-20 chars
+
+            if (!input.value.trim()) {
+                errorDiv.textContent = 'License number is required';
+                input.classList.add('is-invalid');
+                return false;
+            } else if (!licenseRegex.test(input.value.trim())) {
+                errorDiv.textContent = 'Please enter a valid license number (5-20 alphanumeric characters)';
+                input.classList.add('is-invalid');
+                return false;
+            } else {
+                errorDiv.textContent = '';
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+                return true;
+            }
+        }
+
+        function validateForm() {
+            const isValidName = validateName(document.getElementById('name'));
+            const isValidEmail = validateEmail(document.getElementById('email'));
+            const isValidPhone = validatePhone(document.getElementById('phone'));
+            const isValidPincode = validatePincode(document.getElementById('pincode'));
+            const isValidLicense = validateLicense(document.getElementById('licenseno'));
+
+            const isValid = isValidName && isValidEmail && isValidPhone &&
+                           isValidPincode && isValidLicense;
+
+            if (isValid) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+
+                // Show success message before submission
+                const form = document.getElementById('labForm');
+                setTimeout(function() {
+                    // Allow form to submit after showing loading state
+                    form.submit();
+                }, 500);
+            }
+
+            return false; // Prevent default form submission, we'll submit manually after validation
+        }
+
+        // Auto-dismiss messages after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.glass-message');
+            messages.forEach(function(message) {
+                setTimeout(function() {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500);
+                }, 5000);
+            });
+
+            // Initialize validation for existing values
+            validateName(document.getElementById('name'));
+            validateEmail(document.getElementById('email'));
+            validatePhone(document.getElementById('phone'));
+            validatePincode(document.getElementById('pincode'));
+            validateLicense(document.getElementById('licenseno'));
+
+            // Add input event listeners for real-time validation
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const pincodeInput = document.getElementById('pincode');
+            const licenseInput = document.getElementById('licenseno');
+
+            if (nameInput) nameInput.addEventListener('input', function() { validateName(this); });
+            if (emailInput) emailInput.addEventListener('input', function() { validateEmail(this); });
+            if (phoneInput) phoneInput.addEventListener('input', function() { validatePhone(this); });
+            if (pincodeInput) pincodeInput.addEventListener('input', function() { validatePincode(this); });
+            if (licenseInput) licenseInput.addEventListener('input', function() { validateLicense(this); });
+        });
+
+        // Prevent form submission on enter key if form is invalid
+        document.getElementById('labForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

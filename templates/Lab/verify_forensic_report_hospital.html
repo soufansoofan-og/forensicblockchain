@@ -1,0 +1,762 @@
+{#{% extends 'Lab/index.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Forensic Request</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4"id="c">Forensic Report</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Title</th>#}
+{#          <th>Evidence</th>#}
+{#          <th>CaseDetails</th>#}
+{#          <th>Date</th>#}
+{#          <th>Status</th>#}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{#       {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.title }}</td>#}
+{#          <td>#}
+{##}
+{#             Tittle: {{ i.ASSIGN.REQUEST.EVIDENCE.title }}#}
+{#              <a href="{{ i.ASSIGN.REQUEST.EVIDENCE.files }}">File</a>#}
+{#          </td>#}
+{#          <td>#}
+{#            Details: {{ i.ASSIGN.REQUEST.EVIDENCE.details }}#}
+{##}
+{#          </td>#}
+{#          <td>{{ i.date }}</td>#}
+{#          <td>{{ i.status}}</td>#}
+{#          <td>#}
+{#              <a href="/myapp/Add_final_report/">Add Report</a>#}
+{##}
+{#          </td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{# {% block hero %}#}
+{#    <!-- Hero Section with Glass morphism - Forensic Doctor Focus -->#}
+{#    <section id="hero" class="hero section dark-background">#}
+{#      <div class="container-fluid p-0">#}
+{#        <div class="hero-wrapper">#}
+{#          <div class="hero-image">#}
+{#            <img src="/static/Lab/assets/img/health/showcase-1.webp" alt="Forensic Doctor" class="img-fluid">#}
+{#          </div>#}
+{##}
+{#          <div class="hero-content">#}
+{#            <div class="container">#}
+{#              <div class="row">#}
+{#                <div class="col-lg-8 col-md-10" data-aos="fade-right" data-aos-delay="100">#}
+{#                  <div class="content-box glass-hero-content">#}
+{#                    <span class="doctor-badge" data-aos="fade-up" data-aos-delay="150">#}
+{#                      <i class="bi bi-shield-lock-fill me-2"></i>Board Certified Forensic Lab#}
+{#                    </span>#}
+{#                    <h1 data-aos="fade-up" data-aos-delay="200" style="color: #fff;">Cyber & Digital Forensic Lab</h1>#}
+{#                    <p data-aos="fade-up" data-aos-delay="250" style="color: rgba(255,255,255,0.9);"> We provide precise medical-legal examinations, autopsy services, and digital evidence analysis with blockchain-secured chain of custody.</p>#}
+{##}
+{#                    <div class="cta-group" data-aos="fade-up" data-aos-delay="300">#}
+{#                      <a href="/myapp/Verify_forensic_report_hospital/" class="btn btn-primary" style="background: #00c9a7; border-color: #00c9a7;">Request Examination</a>#}
+{#                    </div>#}
+{##}
+{#                    <div class="info-badges" data-aos="fade-up" data-aos-delay="350">#}
+{#                      <div class="badge-item">#}
+{#                        <i class="bi bi-telephone-fill" style="color: #00c9a7;"></i>#}
+{#                        <div class="badge-content">#}
+{#                          <span style="color: rgba(255,255,255,0.8);">Forensic Doctor Hotline</span>#}
+{#                          <strong style="color: #fff;">+1 (555) 987-6543</strong>#}
+{#                        </div>#}
+{#                      </div>#}
+{#                      <div class="badge-item">#}
+{#                        <i class="bi bi-clock-fill" style="color: #00c9a7;"></i>#}
+{#                        <div class="badge-content">#}
+{#                          <span style="color: rgba(255,255,255,0.8);">24/7 Emergency Response</span>#}
+{#                          <strong style="color: #fff;">Always Available</strong>#}
+{#                        </div>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{##}
+{#              <div class="features-wrapper glass-feature" style="margin-top: 30px;">#}
+{#                <div class="row gy-4">#}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="450">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-person-badge" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Forensic Pathology</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Expert medical death investigation</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{##}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-clipboard2-pulse" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Clinical Forensics</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Live patient examinations</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{##}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="550">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-file-earmark-medical" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Medical Legal Reports</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Court-admissible documentation</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section>#}
+{#  {% endblock %}#}
+
+
+
+
+
+
+
+
+
+{% extends 'Lab/index.html' %}
+{% load static %}
+
+{% block title %}
+<title>Forensic Request - Lab Panel</title>
+{% endblock %}
+
+{% block hero %}
+<!-- Hero Section with Glass morphism - Forensic Doctor Focus -->
+<section id="hero" class="hero section dark-background">
+  <div class="container-fluid p-0">
+    <div class="hero-wrapper">
+      <div class="hero-image">
+        <img src="{% static 'Lab/assets/img/health/showcase-1.webp' %}" alt="Forensic Doctor" class="img-fluid">
+      </div>
+
+      <div class="hero-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 col-md-10" data-aos="fade-right" data-aos-delay="100">
+              <div class="content-box glass-hero-content">
+                <span class="doctor-badge" data-aos="fade-up" data-aos-delay="150">
+                  <i class="bi bi-shield-lock-fill me-2"></i>Board Certified Forensic Lab
+                </span>
+                <h1 data-aos="fade-up" data-aos-delay="200" style="color: #fff;">Cyber & Digital Forensic Lab</h1>
+                <p data-aos="fade-up" data-aos-delay="250" style="color: rgba(255,255,255,0.9);">We provide precise medical-legal examinations, autopsy services, and digital evidence analysis with blockchain-secured chain of custody.</p>
+
+{#                <div class="cta-group" data-aos="fade-up" data-aos-delay="300">#}
+{#                  <a href="/myapp/Verify_forensic_report_hospital/" class="btn btn-primary" style="background: #00c9a7; border-color: #00c9a7;">Request Examination</a>#}
+{#                </div>#}
+
+                <div class="info-badges" data-aos="fade-up" data-aos-delay="350">
+                  <div class="badge-item">
+                    <i class="bi bi-telephone-fill" style="color: #00c9a7;"></i>
+                    <div class="badge-content">
+                      <span style="color: rgba(255,255,255,0.8);">Forensic Doctor Hotline</span>
+                      <strong style="color: #fff;">+91 9452310897</strong>
+                    </div>
+                  </div>
+                  <div class="badge-item">
+                    <i class="bi bi-clock-fill" style="color: #00c9a7;"></i>
+                    <div class="badge-content">
+                      <span style="color: rgba(255,255,255,0.8);">24/7 Emergency Response</span>
+                      <strong style="color: #fff;">Always Available</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="features-wrapper glass-feature" style="margin-top: 30px;">
+            <div class="row gy-4">
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="450">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-person-badge" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Forensic Pathology</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Expert medical death investigation</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-clipboard2-pulse" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Clinical Forensics</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Live patient examinations</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="550">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-file-earmark-medical" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Medical Legal Reports</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Court-admissible documentation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<style>
+  /* Glass morphism styles for the table and container */
+  .glass-table-container {
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 25px !important;
+    padding: 2rem !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    margin-top: 30px !important;
+    margin-bottom: 30px !important;
+  }
+
+  .glass-table-header {
+    background: rgba(0, 201, 167, 0.2) !important;
+    border-radius: 15px !important;
+    padding: 1.5rem !important;
+    margin-bottom: 2rem !important;
+    border-left: 5px solid #00c9a7 !important;
+    backdrop-filter: blur(5px) !important;
+  }
+
+  .glass-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 10px !important;
+  }
+
+  .glass-table thead th {
+    background: rgba(0, 201, 167, 0.3) !important;
+    color: #000 !important;
+    font-weight: 600 !important;
+    padding: 15px !important;
+    border: none !important;
+    backdrop-filter: blur(5px) !important;
+    font-size: 0.95rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .glass-table thead th:first-child {
+    border-radius: 15px 0 0 15px !important;
+  }
+
+  .glass-table thead th:last-child {
+    border-radius: 0 15px 15px 0 !important;
+  }
+
+  .glass-table tbody tr {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(8px) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 15px !important;
+  }
+
+  .glass-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .glass-table tbody td {
+    padding: 15px !important;
+    color: #000 !important;
+    border: none !important;
+    font-size: 0.95rem !important;
+    vertical-align: middle !important;
+  }
+
+  .glass-table tbody td:first-child {
+    border-radius: 15px 0 0 15px !important;
+  }
+
+  .glass-table tbody td:last-child {
+    border-radius: 0 15px 15px 0 !important;
+  }
+
+  .glass-badge {
+    background: rgba(0, 201, 167, 0.2) !important;
+    color: #00c9a7 !important;
+    padding: 5px 12px !important;
+    border-radius: 20px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+    backdrop-filter: blur(5px) !important;
+    border: 1px solid rgba(0, 201, 167, 0.3) !important;
+  }
+
+  .glass-badge-success {
+    background: rgba(40, 167, 69, 0.2) !important;
+    color: #28a745 !important;
+    border: 1px solid rgba(40, 167, 69, 0.3) !important;
+  }
+
+  .glass-badge-warning {
+    background: rgba(255, 193, 7, 0.2) !important;
+    color: #ffc107 !important;
+    border: 1px solid rgba(255, 193, 7, 0.3) !important;
+  }
+
+  .glass-badge-danger {
+    background: rgba(220, 53, 69, 0.2) !important;
+    color: #dc3545 !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
+  }
+
+  .glass-btn {
+    background: rgba(0, 201, 167, 0.2) !important;
+    color: #00c9a7 !important;
+    padding: 8px 16px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    transition: all 0.3s ease !important;
+    border: 1px solid rgba(0, 201, 167, 0.3) !important;
+    display: inline-block !important;
+    backdrop-filter: blur(5px) !important;
+  }
+
+  .glass-btn:hover {
+    background: #00c9a7 !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3) !important;
+    border-color: #00c9a7 !important;
+  }
+
+  .glass-btn i {
+    margin-right: 5px !important;
+  }
+
+  .message-toast {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 12px !important;
+    border-left: 4px solid #00c9a7 !important;
+    padding: 1rem 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+    color: #000 !important;
+  }
+
+  .evidence-link {
+    color: #00c9a7 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    background: rgba(0, 201, 167, 0.1) !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .evidence-link:hover {
+    background: #00c9a7 !important;
+    color: white !important;
+  }
+
+  .dataTables_wrapper .dataTables_length,
+  .dataTables_wrapper .dataTables_filter,
+  .dataTables_wrapper .dataTables_info,
+  .dataTables_wrapper .dataTables_paginate {
+    color: #000 !important;
+    margin: 15px 0 !important;
+  }
+
+  .dataTables_wrapper .dataTables_filter input {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 10px !important;
+    padding: 8px 15px !important;
+    color: #000 !important;
+    backdrop-filter: blur(5px) !important;
+  }
+
+  .dataTables_wrapper .dataTables_filter input:focus {
+    outline: none !important;
+    border-color: #00c9a7 !important;
+    box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.1) !important;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    color: #000 !important;
+    margin: 0 3px !important;
+    padding: 8px 12px !important;
+    backdrop-filter: blur(5px) !important;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #00c9a7 !important;
+    color: white !important;
+    border-color: #00c9a7 !important;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #00c9a7 !important;
+    color: white !important;
+    border-color: #00c9a7 !important;
+  }
+
+  .dataTables_wrapper .dataTables_length select {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    padding: 5px !important;
+    color: #000 !important;
+    backdrop-filter: blur(5px) !important;
+  }
+
+  /* Status badges based on status text */
+  .status-badge {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+  }
+
+  .status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+  }
+
+  .status-completed {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+  }
+
+  .status-processing {
+    background: rgba(0, 123, 255, 0.2);
+    color: #007bff;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+  }
+
+  .status-rejected {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .glass-table-container {
+      padding: 1rem !important;
+    }
+
+    .glass-table thead th {
+      font-size: 0.8rem !important;
+      padding: 10px !important;
+    }
+
+    .glass-table tbody td {
+      font-size: 0.85rem !important;
+      padding: 10px !important;
+    }
+
+    .glass-btn {
+      padding: 6px 12px !important;
+      font-size: 0.8rem !important;
+    }
+  }
+</style>
+
+<div class="container mt-4">
+  <!-- Messages display with glass morphism -->
+  {% for i in messages %}
+  <div class="message-toast" role="alert">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-info-circle-fill me-2" style="color: #00c9a7;"></i>
+      <div style="color: #000;">{{ i }}</div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="glass-table-container" data-aos="fade-up" data-aos-delay="100">
+    <div class="glass-table-header d-flex align-items-center">
+      <i class="bi bi-file-earmark-medical-fill me-3" style="font-size: 2rem; color: #00c9a7;"></i>
+      <div>
+        <h2 class="mb-1" id="c" style="color: #000; font-weight: 700;">Forensic Report Requests</h2>
+        <p style="color: rgba(0,0,0,0.6); margin-bottom: 0;">Manage and process incoming forensic examination requests</p>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table id="registrationTable" class="glass-table">
+        <thead>
+          <tr>
+            <th>#</th>
+{#            <th>Report Title</th>#}
+            <th>Evidence Details</th>
+            <th>Case Details</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td><span class="glass-badge">{{ forloop.counter }}</span></td>
+{#            <td>#}
+{#              <strong style="color: #00c9a7;">{{ i.title }}</strong>#}
+{#            </td>#}
+            <td>
+              <div class="mb-1">
+                <i class="bi bi-file-text me-1" style="color: #00c9a7;"></i>
+                <strong>{{ i.ASSIGN.REQUEST.EVIDENCE.title }}</strong>
+              </div>
+              <a href="http://127.0.0.1:8080/ipfs/{{ i.ASSIGN.REQUEST.EVIDENCE.files }}" class="evidence-link" target="_blank">
+                <i class="bi bi-file-earmark-pdf me-1"></i>View Evidence File
+              </a>
+            </td>
+            <td>
+              <i class="bi bi-info-circle me-1" style="color: #00c9a7;"></i>
+              {{ i.ASSIGN.REQUEST.EVIDENCE.details|truncatechars:50 }}
+            </td>
+            <td>
+              <i class="bi bi-calendar me-1" style="color: #00c9a7;"></i>
+              {{ i.date }}
+            </td>
+            <td>
+              {% if i.status == 'pending' %}
+                <span class="status-badge status-pending">
+                  <i class="bi bi-clock me-1"></i>{{ i.status }}
+                </span>
+              {% elif i.status == 'completed' %}
+                <span class="status-badge status-completed">
+                  <i class="bi bi-check-circle me-1"></i>{{ i.status }}
+                </span>
+              {% elif i.status == 'processing' %}
+                <span class="status-badge status-processing">
+                  <i class="bi bi-arrow-repeat me-1"></i>{{ i.status }}
+                </span>
+              {% elif i.status == 'rejected' %}
+                <span class="status-badge status-rejected">
+                  <i class="bi bi-x-circle me-1"></i>{{ i.status }}
+                </span>
+              {% else %}
+                <span class="glass-badge">{{ i.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+
+                {% if i.status == 'assigned' %}
+    <a href="/myapp/Add_final_report/{{ i.id }}" class="glass-btn">
+        <i class="bi bi-plus-circle"></i> Add Report
+    </a>
+{% else %}
+    <a class="glass-btn">
+        Report Added
+    </a>
+{% endif %}
+
+
+{#            {% if i.status == 'closed' or i.status == 'completed' %}#}
+{#    <a class="glass-btn">#}
+{#        Report Added#}
+{#    </a>#}
+{#{% else %}#}
+{#    <a href="/myapp/Add_final_report/{{ i.id }}" class="glass-btn">#}
+{#        <i class="bi bi-plus-circle"></i> Add Report#}
+{#    </a>#}
+{#{% endif %}#}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center py-4">
+              <i class="bi bi-inbox" style="font-size: 2rem; color: rgba(0,0,0,0.3);"></i>
+              <p class="mt-2" style="color: rgba(0,0,0,0.5);">No forensic report requests found</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts for DataTable and AOS -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<!-- AOS initialization -->
+{#<script>#}
+{#  document.addEventListener('DOMContentLoaded', function() {#}
+{#    // Initialize DataTable#}
+{#    if (typeof $.fn.DataTable !== 'undefined') {#}
+{#      $('#registrationTable').DataTable({#}
+{#        pageLength: 10,#}
+{#        lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],#}
+{#        language: {#}
+{#          search: "Filter records:",#}
+{#          lengthMenu: "Show _MENU_ entries",#}
+{#          info: "Showing _START_ to _END_ of _TOTAL_ entries",#}
+{#          paginate: {#}
+{#            first: '<i class="bi bi-chevron-double-left"></i>',#}
+{#            previous: '<i class="bi bi-chevron-left"></i>',#}
+{#            next: '<i class="bi bi-chevron-right"></i>',#}
+{#            last: '<i class="bi bi-chevron-double-right"></i>'#}
+{#          }#}
+{#        }#}
+{#      });#}
+{#    }#}
+{##}
+{#    // Initialize AOS animations#}
+{#    if (typeof AOS !== 'undefined') {#}
+{#      AOS.init({#}
+{#        duration: 800,#}
+{#        easing: 'ease-in-out',#}
+{#        once: true#}
+{#      });#}
+{#    }#}
+{#  });#}
+{#</script>#}
+
+<!-- Bootstrap JS (if needed) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Additional styles to ensure navbar remains functional with black text */
+  .glass-nav .navmenu ul li a {
+    color: #000000 !important;
+  }
+
+  .glass-nav .navmenu ul li a:hover,
+  .glass-nav .navmenu ul li a.active {
+    color: #00c9a7 !important;
+  }
+
+  .glass-nav .sitename {
+    color: #000000 !important;
+  }
+
+  /* Ensure table background doesn't interfere with navbar */
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  }
+
+  /* DataTable customization for glass effect */
+  .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #000 !important;
+    margin: 0 2px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #00c9a7 !important;
+    color: white !important;
+    border-color: #00c9a7 !important;
+  }
+
+  .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #00c9a7 !important;
+    color: white !important;
+    border-color: #00c9a7 !important;
+  }
+
+  .dataTables_wrapper .dataTables_filter input {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 10px;
+    padding: 8px 15px;
+    color: #000;
+  }
+
+  .dataTables_wrapper .dataTables_filter input:focus {
+    outline: none;
+    border-color: #00c9a7;
+    box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.1);
+  }
+
+  .dataTables_wrapper .dataTables_length select {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px;
+    padding: 5px;
+    color: #000;
+  }
+</style>
+{% endblock %}

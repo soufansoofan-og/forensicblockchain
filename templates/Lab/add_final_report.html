@@ -1,0 +1,509 @@
+{#{% extends 'Lab/index.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Form</title>#}
+{##}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4" id="c">Add Report</h2>#}
+{#    <form method="post" action="/myapp/Add_final_report_post/" enctype="multipart/form-data">#}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="title" class="col-sm-4 ">Title</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="title" name="title" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="details" class="col-sm-4 ">Details</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" id="details" name="details"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#     <div class="row mb-3">#}
+{#        <label for="report" class="col-sm-4 ">Report</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="file" class="form-control" id="report" name="report"  required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Assign</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{# {% block hero %}#}
+{#    <!-- Hero Section with Glass morphism - Forensic Doctor Focus -->#}
+{#    <section id="hero" class="hero section dark-background">#}
+{#      <div class="container-fluid p-0">#}
+{#        <div class="hero-wrapper">#}
+{#          <div class="hero-image">#}
+{#            <img src="/static/Lab/assets/img/health/showcase-1.webp" alt="Forensic Doctor" class="img-fluid">#}
+{#          </div>#}
+{##}
+{#          <div class="hero-content">#}
+{#            <div class="container">#}
+{#              <div class="row">#}
+{#                <div class="col-lg-8 col-md-10" data-aos="fade-right" data-aos-delay="100">#}
+{#                  <div class="content-box glass-hero-content">#}
+{#                    <span class="doctor-badge" data-aos="fade-up" data-aos-delay="150">#}
+{#                      <i class="bi bi-shield-lock-fill me-2"></i>Board Certified Forensic Lab#}
+{#                    </span>#}
+{#                    <h1 data-aos="fade-up" data-aos-delay="200" style="color: #fff;">Cyber & Digital Forensic Lab</h1>#}
+{#                    <p data-aos="fade-up" data-aos-delay="250" style="color: rgba(255,255,255,0.9);"> We provide precise medical-legal examinations, autopsy services, and digital evidence analysis with blockchain-secured chain of custody.</p>#}
+{##}
+{#                    <div class="cta-group" data-aos="fade-up" data-aos-delay="300">#}
+{#                      <a href="/myapp/Verify_forensic_report_hospital/" class="btn btn-primary" style="background: #00c9a7; border-color: #00c9a7;">Request Examination</a>#}
+{#                    </div>#}
+{##}
+{#                    <div class="info-badges" data-aos="fade-up" data-aos-delay="350">#}
+{#                      <div class="badge-item">#}
+{#                        <i class="bi bi-telephone-fill" style="color: #00c9a7;"></i>#}
+{#                        <div class="badge-content">#}
+{#                          <span style="color: rgba(255,255,255,0.8);">Forensic Doctor Hotline</span>#}
+{#                          <strong style="color: #fff;">+1 (555) 987-6543</strong>#}
+{#                        </div>#}
+{#                      </div>#}
+{#                      <div class="badge-item">#}
+{#                        <i class="bi bi-clock-fill" style="color: #00c9a7;"></i>#}
+{#                        <div class="badge-content">#}
+{#                          <span style="color: rgba(255,255,255,0.8);">24/7 Emergency Response</span>#}
+{#                          <strong style="color: #fff;">Always Available</strong>#}
+{#                        </div>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{##}
+{#              <div class="features-wrapper glass-feature" style="margin-top: 30px;">#}
+{#                <div class="row gy-4">#}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="450">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-person-badge" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Forensic Pathology</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Expert medical death investigation</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{##}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="500">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-clipboard2-pulse" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Clinical Forensics</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Live patient examinations</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{##}
+{#                  <div class="col-lg-4">#}
+{#                    <div class="feature-item" data-aos="fade-up" data-aos-delay="550">#}
+{#                      <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">#}
+{#                        <i class="bi bi-file-earmark-medical" style="color: #00c9a7;"></i>#}
+{#                      </div>#}
+{#                      <div class="feature-text">#}
+{#                        <h3 style="color: #fff;">Medical Legal Reports</h3>#}
+{#                        <p style="color: rgba(255,255,255,0.7);">Court-admissible documentation</p>#}
+{#                      </div>#}
+{#                    </div>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section>#}
+{#  {% endblock %}#}
+
+
+
+
+{% extends 'Lab/index.html' %}
+{% load static %}
+
+{% block title %}
+<title>Add Forensic Report - Lab Panel</title>
+{% endblock %}
+
+{% block hero %}
+<!-- Hero Section with Glass morphism - Forensic Doctor Focus -->
+<section id="hero" class="hero section dark-background">
+  <div class="container-fluid p-0">
+    <div class="hero-wrapper">
+      <div class="hero-image">
+        <img src="{% static 'Lab/assets/img/health/showcase-1.webp' %}" alt="Forensic Doctor" class="img-fluid">
+      </div>
+
+      <div class="hero-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-8 col-md-10" data-aos="fade-right" data-aos-delay="100">
+              <div class="content-box glass-hero-content">
+                <span class="doctor-badge" data-aos="fade-up" data-aos-delay="150">
+                  <i class="bi bi-shield-lock-fill me-2"></i>Board Certified Forensic Lab
+                </span>
+                <h1 data-aos="fade-up" data-aos-delay="200" style="color: #fff;">Cyber & Digital Forensic Lab</h1>
+                <p data-aos="fade-up" data-aos-delay="250" style="color: rgba(255,255,255,0.9);">We provide precise medical-legal examinations, autopsy services, and digital evidence analysis with blockchain-secured chain of custody.</p>
+
+                <div class="cta-group" data-aos="fade-up" data-aos-delay="300">
+                  <a href="/myapp/Verify_forensic_report_hospital/" class="btn btn-primary" style="background: #00c9a7; border-color: #00c9a7;">Request Examination</a>
+                </div>
+
+                <div class="info-badges" data-aos="fade-up" data-aos-delay="350">
+                  <div class="badge-item">
+                    <i class="bi bi-telephone-fill" style="color: #00c9a7;"></i>
+                    <div class="badge-content">
+                      <span style="color: rgba(255,255,255,0.8);">Forensic Doctor Hotline</span>
+                      <strong style="color: #fff;">+1 (555) 987-6543</strong>
+                    </div>
+                  </div>
+                  <div class="badge-item">
+                    <i class="bi bi-clock-fill" style="color: #00c9a7;"></i>
+                    <div class="badge-content">
+                      <span style="color: rgba(255,255,255,0.8);">24/7 Emergency Response</span>
+                      <strong style="color: #fff;">Always Available</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="features-wrapper glass-feature" style="margin-top: 30px;">
+            <div class="row gy-4">
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="450">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-person-badge" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Forensic Pathology</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Expert medical death investigation</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-clipboard2-pulse" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Clinical Forensics</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Live patient examinations</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="550">
+                  <div class="feature-icon" style="background: rgba(0, 201, 167, 0.2);">
+                    <i class="bi bi-file-earmark-medical" style="color: #00c9a7;"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3 style="color: #fff;">Medical Legal Reports</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Court-admissible documentation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Forensic Report</title>
+  <style>
+    /* Additional custom styles for the form with glass morphism */
+    .glass-form-container {
+      background: rgba(255, 255, 255, 0.25) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 25px !important;
+      padding: 2.5rem !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .glass-form-input {
+      background: rgba(255, 255, 255, 0.2) !important;
+      backdrop-filter: blur(5px) !important;
+      -webkit-backdrop-filter: blur(5px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      border-radius: 12px !important;
+      color: #000 !important;
+      padding: 12px 18px !important;
+      transition: all 0.3s ease !important;
+    }
+
+    .glass-form-input:focus {
+      background: rgba(255, 255, 255, 0.3) !important;
+      border-color: #00c9a7 !important;
+      box-shadow: 0 0 15px rgba(0, 201, 167, 0.3) !important;
+      outline: none !important;
+    }
+
+    .glass-form-input::placeholder {
+      color: rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .glass-form-label {
+      color: #000 !important;
+      font-weight: 600 !important;
+      font-size: 1rem !important;
+      margin-bottom: 8px !important;
+      display: block !important;
+    }
+
+    .glass-submit-btn {
+      background: linear-gradient(135deg, #00c9a7 0%, #0099cc 100%) !important;
+      border: none !important;
+      border-radius: 12px !important;
+      padding: 12px 30px !important;
+      font-weight: 600 !important;
+      color: white !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3) !important;
+    }
+
+    .glass-submit-btn:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 25px rgba(0, 201, 167, 0.4) !important;
+    }
+
+    .glass-card-header {
+      background: rgba(0, 201, 167, 0.1) !important;
+      border-radius: 15px !important;
+      padding: 1rem 1.5rem !important;
+      margin-bottom: 2rem !important;
+      border-left: 5px solid #00c9a7 !important;
+    }
+
+    .message-toast {
+      background: rgba(255, 255, 255, 0.9) !important;
+      backdrop-filter: blur(10px) !important;
+      border-radius: 10px !important;
+      border-left: 4px solid #00c9a7 !important;
+      padding: 1rem !important;
+      margin-bottom: 1rem !important;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .required-star {
+      color: #ff4757 !important;
+      margin-left: 3px !important;
+    }
+
+    .form-section {
+      padding: 60px 0 !important;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%) !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-section">
+  <div class="container">
+    <!-- Messages display with glass morphism -->
+    {% for i in messages %}
+    <div class="message-toast mb-3" role="alert">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-info-circle-fill me-2" style="color: #00c9a7;"></i>
+        <div style="color: #000;">{{ i }}</div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="glass-form-container" data-aos="fade-up" data-aos-delay="100">
+
+          <div class="glass-card-header d-flex align-items-center">
+            <i class="bi bi-file-earmark-medical-fill me-3" style="font-size: 2rem; color: #00c9a7;"></i>
+            <div>
+              <h2 class="mb-1" style="color: #000; font-weight: 700;">Add Forensic Report</h2>
+              <p style="color: rgba(0,0,0,0.6); margin-bottom: 0;">Submit new forensic evidence report with blockchain verification</p>
+            </div>
+          </div>
+
+          <form method="post" action="/myapp/Add_final_report_post/" enctype="multipart/form-data" data-aos="fade-up" data-aos-delay="200">
+            {% csrf_token %}
+
+            <div class="row mb-4">
+              <div class="col-12">
+                <label for="title" class="glass-form-label">
+                  <i class="bi bi-heading me-1" style="color: #00c9a7;"></i>
+                  Report Title <span class="required-star">*</span>
+                </label>
+                <input type="text" class="form-control glass-form-input" id="title" name="title"
+                       placeholder="e.g., Digital Forensics Analysis Report #2024-001" required>
+                <small class="text-muted mt-1 d-block" style="color: rgba(0,0,0,0.5) !important;">Enter a descriptive title for the forensic report</small>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-12">
+                <label for="details" class="glass-form-label">
+                  <i class="bi bi-file-text me-1" style="color: #00c9a7;"></i>
+                  Report Details <span class="required-star">*</span>
+                </label>
+                <textarea class="form-control glass-form-input" id="details" name="details" rows="4"
+                          placeholder="Provide detailed findings, methodology, and conclusions..." required></textarea>
+                <small class="text-muted mt-1 d-block" style="color: rgba(0,0,0,0.5) !important;">Include all relevant forensic findings and observations</small>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-12">
+                <label for="report" class="glass-form-label">
+                  <i class="bi bi-file-pdf me-1" style="color: #00c9a7;"></i>
+                  Report File <span class="required-star">*</span>
+                </label>
+                <div class="input-group">
+                  <input type="file" class="form-control glass-form-input" id="report" name="report"
+                         accept=".pdf,.doc,.docx,.jpg,.png" required>
+                </div>
+{#                <small class="text-muted mt-1 d-block" style="color: rgba(0,0,0,0.5) !important;">Accepted formats: PDF, DOC, DOCX, JPG, PNG (Max size: 10MB)</small>#}
+              </div>
+            </div>
+
+{#            <div class="row mb-3">#}
+{#              <div class="col-12">#}
+{#                <div class="form-check mb-3">#}
+{#                  <input class="form-check-input" type="checkbox" id="blockchainVerify" style="border-color: #00c9a7;">#}
+{#                  <label class="form-check-label" for="blockchainVerify" style="color: #000;">#}
+{#                    <i class="bi bi-link-45deg me-1" style="color: #00c9a7;"></i>#}
+{#                    Enable blockchain verification for this report#}
+{#                  </label>#}
+{#                </div>#}
+{#              </div>#}
+{#            </div>#}
+
+            <div class="row">
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                  <button type="submit" class="btn glass-submit-btn">
+                    <i class="bi bi-upload me-2"></i>Submit Report
+                  </button>
+                  <a href="/myapp/Lab_home/" class="btn btn-link" style="color: #00c9a7; text-decoration: none;">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blockchain info badge -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="d-flex align-items-center p-3" style="background: rgba(0, 201, 167, 0.1); border-radius: 10px;">
+                  <i class="bi bi-shield-lock-fill me-3" style="color: #00c9a7; font-size: 1.5rem;"></i>
+                  <div>
+                    <small style="color: rgba(0,0,0,0.7); display: block; font-weight: 600;">Blockchain Secured</small>
+                    <small style="color: rgba(0,0,0,0.5);">All reports are timestamped and hashed on the blockchain for immutable chain of custody</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AOS initialization script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof AOS !== 'undefined') {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+      });
+    }
+  });
+</script>
+
+<!-- Bootstrap JS (if not already loaded) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Override any conflicting styles from main.css */
+  .glass-form-input.form-control,
+  .glass-form-input.form-select {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #000 !important;
+  }
+
+  .glass-form-input.form-control:focus,
+  .glass-form-input.form-select:focus {
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-color: #00c9a7 !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25) !important;
+  }
+
+  /* Ensure navbar text remains black */
+  .glass-nav .navmenu ul li a {
+    color: #000000 !important;
+  }
+
+  /* Form check input styling */
+  .form-check-input:checked {
+    background-color: #00c9a7 !important;
+    border-color: #00c9a7 !important;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .glass-form-container {
+      padding: 1.5rem !important;
+    }
+
+    .glass-card-header h2 {
+      font-size: 1.5rem !important;
+    }
+  }
+</style>
+{% endblock %}

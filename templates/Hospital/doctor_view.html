@@ -1,0 +1,810 @@
+{#{% extends 'Hospital/index.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Registration Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+{#{% for i in messages %}#}
+{#    {{ i }}#}
+{#{% endfor %}#}
+{#  <div class="container mt-5">#}
+{#    <h2 class="mb-4" id="b">Doctor Details</h2>#}
+{#    <table id="registrationTable" class="table table-striped table-bordered">#}
+{#      <thead>#}
+{#        <tr>#}
+{#          <th>#</th>#}
+{#          <th>Name</th>#}
+{#          <th>Dob</th>#}
+{#          <th>Gender</th>#}
+{#          <th>Phone</th>#}
+{#          <th>Email</th>#}
+{#          <th>Photo</th>#}
+{#          <th>Department</th>#}
+{#          <th>Specialization</th>#}
+{#          <th>Qualification</th>#}
+{#          <th>Hospital</th>#}
+{#          <th>Action</th>#}
+{#        </tr>#}
+{#      </thead>#}
+{#      <tbody>#}
+{##}
+{#      {% for i in data %}#}
+{#        <tr>#}
+{#          <td>{{ forloop.counter }}</td>#}
+{#          <td>{{ i.name }}</td>#}
+{#          <td>{{ i.dob }}</td>#}
+{#          <td>{{ i.gender }}</td>#}
+{#          <td>{{ i.phone }}</td>#}
+{#          <td>{{ i.email }}</td>#}
+{#          <td>#}
+{#              <img src="/media/{{ i.image }}" width="100">#}
+{#          </td>#}
+{#          <td>{{ i.department }}</td>#}
+{#          <td>{{ i.specialization}}</td>#}
+{#          <td>{{ i.qualification}}</td>#}
+{#          <td>{{ i.HOSPITAL.name}}</td>#}
+{##}
+{#          <td>#}
+{#              <a href="/myapp/Doctor_edit/{{ i.id }}">Edit</a>#}
+{#              <a href="/myapp/Delete_doctor/{{ i.id }} ">Delete</a>#}
+{#          </td>#}
+{#        </tr>#}
+{#      {% endfor %}#}
+{#      </tbody>#}
+{#    </table>#}
+{#  </div>#}
+{##}
+{#  <!-- Scripts -->#}
+{#  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>#}
+{#  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>#}
+{#  <script>#}
+{#    $(document).ready(function () {#}
+{#      $('#registrationTable').DataTable();#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{##}
+{#  {% block hero %}#}
+{#    <!-- Hero Section with forensic focus & glass elements -->#}
+{#    <section id="hero" class="hero section">#}
+{#      <div class="container" data-aos="fade-up" data-aos-delay="100">#}
+{#        <div class="row align-items-center">#}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-content">#}
+{#              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">#}
+{#                <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>#}
+{#                <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>#}
+{#              </div>#}
+{##}
+{#              <h1 data-aos="fade-right" data-aos-delay="300">#}
+{#                Navigating <span class="highlight"> Complexity with Clarity </span> and Care#}
+{#              </h1>#}
+{##}
+{#              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">#}
+{#                Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.#}
+{#              </p>#}
+{##}
+{#              <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>#}
+{#                <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>#}
+{#              </div>#}
+{##}
+{#              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">#}
+{#                <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">Book Medico‑legal Consult</a>#}
+{#              </div>#}
+{##}
+{#              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">#}
+{#                <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>#}
+{#                <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>#}
+{#              </div>#}
+{#            </div>#}
+{#          </div>#}
+{##}
+{#          <div class="col-lg-6">#}
+{#            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">#}
+{#              <div class="main-image glass-panel"> <!-- added glass panel -->#}
+{#                <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">#}
+{#                <div class="floating-card appointment-card glass-card">#}
+{#                  <div class="card-icon"><i class="bi bi-calendar-check"></i></div>#}
+{#                  <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>#}
+{#                </div>#}
+{#                <div class="floating-card rating-card glass-card">#}
+{#                  <div class="card-content">#}
+{#                    <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>#}
+{#                    <h6>4.9/5</h6><small>586 reviews</small>#}
+{#                  </div>#}
+{#                </div>#}
+{#              </div>#}
+{#              <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>#}
+{#            </div>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#    </section><!-- /Hero -->#}
+{#    {% endblock %}#}
+
+
+
+
+
+
+
+{% extends 'Hospital/index.html' %}
+
+{% block hero %}
+<!-- Hero Section with forensic focus & glass elements -->
+<section id="hero" class="hero section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+            <div class="badge-item"><i class="bi bi-shield-check"></i><span>NABL Accredited</span></div>
+            <div class="badge-item"><i class="bi bi-clock"></i><span>24/7 Forensic</span></div>
+            <div class="badge-item"><i class="bi bi-star-fill"></i><span>4.9/500+ cases</span></div>
+          </div>
+
+          <h1 data-aos="fade-right" data-aos-delay="300">
+            Navigating <span class="highlight"> Complexity with Clarity </span> and Care
+          </h1>
+
+          <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+            Delivering advanced medico-legal services through expert forensic examination, evidence-based analysis, and compassionate care. We bridge medicine and justice with accuracy, integrity, and respect.
+          </p>
+
+          <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="28" data-purecounter-duration="2"></span>+</h3><p>Years Experience</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="7200" data-purecounter-duration="2"></span>+</h3><p>Forensic Cases</p></div>
+            <div class="stat-item"><h3><span class="purecounter" data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="2"></span>+</h3><p>Forensic Experts</p></div>
+          </div>
+
+          <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+            <a href="/myapp/Hospital_Doctors_view/" class="btn btn-primary">View doctors</a>
+          </div>
+
+          <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+            <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="emergency-info"><small>Forensic Hotline</small><strong>+91 8009132500</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+          <div class="main-image glass-panel">
+            <img src="/static/Hospital/assets/img/health/doctor.png" alt="Forensic Facility" class="img-fluid" style="border-radius: 20px;">
+            <div class="floating-card appointment-card glass-card">
+              <div class="card-icon"><i class="bi bi-calendar-check"></i></div>
+              <div class="card-content"><h6>Next forensic avail.</h6><p>Today 4:00 PM</p><small>Dr. Anjitha Sharma (Forensic)</small></div>
+            </div>
+            <div class="floating-card rating-card glass-card">
+              <div class="card-content">
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <h6>4.9/5</h6><small>586 reviews</small>
+              </div>
+            </div>
+          </div>
+          <div class="background-elements"><div class="element element-1"></div><div class="element element-2"></div><div class="element element-3"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- /Hero -->
+{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Details - Management</title>
+    <!-- Bootstrap CSS -->
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Glass morphism effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            margin: 30px 0;
+        }
+
+        .glass-heading {
+            color: var(--heading-color);
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .glass-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .glass-table-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            overflow-x: auto;
+        }
+
+        .glass-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .glass-table thead th {
+            background: rgba(23, 92, 221, 0.2);
+            backdrop-filter: blur(5px);
+            color: var(--heading-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .glass-table tbody tr {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            border-radius: 15px;
+        }
+
+        .glass-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-table tbody td {
+            padding: 15px;
+            color: var(--default-color);
+            border: none;
+            vertical-align: middle;
+        }
+
+        .glass-table tbody td:first-child {
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+
+        .glass-table tbody td:last-child {
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .doctor-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(23, 92, 221, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .doctor-photo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(23, 92, 221, 0.5);
+        }
+
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            color: var(--default-color);
+            display: inline-block;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--accent-color);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 92, 221, 0.4);
+        }
+
+        .action-link.delete:hover {
+            background: #dc3545;
+        }
+
+        .action-link i {
+            font-size: 1rem;
+        }
+
+        .glass-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--default-color);
+            font-size: 1rem;
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .glass-message.success {
+            border-left: 4px solid #28a745;
+            color: #28a745;
+        }
+
+        .glass-message.error {
+            border-left: 4px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .glass-message.info {
+            border-left: 4px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DataTables custom styling */
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter,
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_paginate {
+            padding: 15px;
+            color: var(--default-color);
+        }
+
+        .dataTables_wrapper .dataTables_length select,
+        .dataTables_wrapper .dataTables_filter input {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 15px;
+            color: var(--default-color);
+            margin: 0 5px;
+        }
+
+        .dataTables_wrapper .dataTables_length select:focus,
+        .dataTables_wrapper .dataTables_filter input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(23, 92, 221, 0.25);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin: 0 3px;
+            color: var(--default-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color) !important;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background: var(--accent-color);
+            color: var(--contrast-color) !important;
+            border-color: transparent;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .add-doctor-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: rgba(23, 92, 221, 0.25);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .add-doctor-btn:hover {
+            background: var(--accent-color);
+            color: var(--contrast-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(23, 92, 221, 0.4);
+        }
+
+        .hospital-badge {
+            background: rgba(23, 92, 221, 0.15);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Fix for serial number column */
+        .serial-number {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass-panel {
+                padding: 25px 15px;
+            }
+
+            .glass-heading {
+                font-size: 2rem;
+            }
+
+            .glass-table-container {
+                padding: 15px;
+            }
+
+            .glass-table thead th {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+
+            .glass-table tbody td {
+                padding: 10px;
+            }
+
+            .doctor-photo {
+                width: 45px;
+                height: 45px;
+            }
+
+            .action-link {
+                width: 30px;
+                height: 30px;
+                margin: 0 2px;
+            }
+
+            .action-link i {
+                font-size: 0.8rem;
+            }
+
+            .add-doctor-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .glass-table thead {
+                display: none;
+            }
+
+            .glass-table,
+            .glass-table tbody,
+            .glass-table tr,
+            .glass-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .glass-table tr {
+                margin-bottom: 20px;
+                border-radius: 15px;
+                padding: 15px;
+            }
+
+            .glass-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .glass-table td:last-child {
+                border-bottom: none;
+            }
+
+            .glass-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--heading-color);
+                margin-right: 10px;
+                min-width: 100px;
+            }
+
+            /* Fix for serial number in mobile view */
+            .glass-table td[data-label="ID"] {
+                background: rgba(23, 92, 221, 0.1);
+                border-radius: 10px;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            {% if messages %}
+                {% for i in messages %}
+                    <div class="glass-message
+                        {% if i.tags == 'success' %}success
+                        {% elif i.tags == 'error' %}error
+                        {% else %}info
+                        {% endif %}">
+                        <i class="bi
+                            {% if i.tags == 'success' %}bi-check-circle-fill
+                            {% elif i.tags == 'error' %}bi-exclamation-circle-fill
+                            {% else %}bi-info-circle-fill
+                            {% endif %}">
+                        </i>
+                        {{ i }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <h2 class="glass-heading">
+                <i class="bi bi-people-fill" style="margin-right: 10px;"></i>
+                Doctor Management
+            </h2>
+
+            <a href="/myapp/Doctor_add/" class="add-doctor-btn">
+                <i class="bi bi-plus-circle"></i>
+                Add New Doctor
+            </a>
+
+            <div class="glass-table-container">
+                <table id="b" class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>DOB</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Specialization</th>
+                            <th>Qualification</th>
+                            <th>Hospital</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td data-label="ID" class="serial-number">{{ forloop.counter }}</td>
+                            <td data-label="Photo">
+                                {% if i.image %}
+                                    <img src="/media/{{ i.image }}" alt="{{ i.name }}" class="doctor-photo"
+                                         onerror="this.src='https://via.placeholder.com/60x60?text=No+Image'">
+                                {% else %}
+                                    <img src="https://via.placeholder.com/60x60?text=No+Image" alt="No Image" class="doctor-photo">
+                                {% endif %}
+                            </td>
+                            <td data-label="Name"><strong>{{ i.name }}</strong></td>
+                            <td data-label="DOB">{{ i.dob|date:"d/m/Y" }}</td>
+                            <td data-label="Gender">
+                                <span class="glass-badge">
+                                    <i class="bi bi-gender-{% if i.gender == 'male' %}male{% else %}female{% endif %}"></i>
+                                    {{ i.gender|title }}
+                                </span>
+                            </td>
+                            <td data-label="Phone">
+                                <i class="bi bi-telephone" style="margin-right: 5px; color: var(--accent-color);"></i>
+                                {{ i.phone }}
+                            </td>
+                            <td data-label="Email">
+                                <i class="bi bi-envelope" style="margin-right: 5px; color: var(--accent-color);"></i>
+                                {{ i.email }}
+                            </td>
+                            <td data-label="Department">
+                                <span class="glass-badge">{{ i.department }}</span>
+                            </td>
+                            <td data-label="Specialization">{{ i.specialization }}</td>
+                            <td data-label="Qualification">{{ i.qualification }}</td>
+                            <td data-label="Hospital">
+                                <strong>{{ i.HOSPITAL.name }}</strong>
+                                <div class="hospital-badge">
+                                    <i class="bi bi-telephone"></i> {{ i.HOSPITAL.phone }}
+                                </div>
+                            </td>
+                            <td data-label="Actions">
+                                <a href="/myapp/Doctor_edit/{{ i.id }}#b" class="action-link" title="Edit Doctor">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="/myapp/Delete_doctor/{{ i.id }}" class="action-link delete" title="Delete Doctor"
+                                   onclick="return confirm('Are you sure you want to delete this doctor? This action cannot be undone.');">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="12" style="text-align: center; padding: 50px;">
+                                <i class="bi bi-emoji-frown" style="font-size: 3rem; color: rgba(255,255,255,0.3);"></i>
+                                <h4 style="margin-top: 20px; color: rgba(255,255,255,0.5);">No doctors found</h4>
+                                <p>Click the "Add New Doctor" button to add your first doctor.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize DataTable with proper column indexing
+            $('#doctorTable').DataTable({
+                "pageLength": 10,
+                "lengthMenu": [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                "language": {
+                    "search": "🔍 Search doctors:",
+                    "lengthMenu": "Show _MENU_ entries",
+                    "info": "Showing _START_ to _END_ of _TOTAL_ doctors",
+                    "infoEmpty": "Showing 0 to 0 of 0 doctors",
+                    "infoFiltered": "(filtered from _MAX_ total entries)",
+                    "paginate": {
+                        "first": "«",
+                        "last": "»",
+                        "next": "›",
+                        "previous": "‹"
+                    },
+                    "emptyTable": "No doctors available",
+                    "zeroRecords": "No matching doctors found"
+                },
+                "dom": '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rt<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>',
+                "order": [[0, 'asc']],
+                "columnDefs": [
+                    {
+                        "orderable": false,
+                        "targets": [1, 11]  // Disable sorting on photo (index 1) and actions (index 11) columns
+                    },
+                    {
+                        "targets": [0], // Serial number column
+                        "className": "serial-number"
+                    }
+                ],
+                "initComplete": function() {
+                    // Add glass effect to DataTable elements
+                    $('.dataTables_filter input').addClass('glass-input');
+                    $('.dataTables_length select').addClass('glass-input');
+
+                    // Ensure serial numbers are properly formatted
+                    var api = this.api();
+                    api.on('order.dt search.dt', function() {
+                        api.column(0, {search:'applied', order:'applied'}).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    });
+                }
+            });
+
+            // Auto-dismiss messages after 5 seconds
+            const messages = document.querySelectorAll('.glass-message');
+            messages.forEach(function(message) {
+                setTimeout(function() {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500);
+                }, 5000);
+            });
+        });
+
+        // Email and Phone validation for any inline editing (if needed)
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^[6-9]\d{9}$/; // Indian mobile numbers starting with 6-9
+            return phoneRegex.test(phone);
+        }
+    </script>
+</body>
+</html>
+{% endblock %}
